@@ -59,6 +59,10 @@
           <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
           <span>Kelola App</span>
         </button>
+        <button id="openSettingsBtn" type="button" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+          <i data-lucide="settings" class="w-4 h-4 text-slate-600 dark:text-slate-300"></i>
+          <span class="hidden sm:inline">Setting</span>
+        </button>
         <button id="headerDevBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
           <i data-lucide="code-2" class="w-4 h-4 text-blue-600"></i>
           <span id="headerDevLabel">Dev</span>
@@ -161,14 +165,26 @@
     </div>
   </div>
 
-  <!-- Modal Kelola -->
+  <!-- Modal Kelola & Setting Dev -->
   <div id="manageModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 p-4 flex items-center justify-center">
     <div class="w-full max-w-4xl max-h-[90vh] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-        <h2 class="font-display text-lg font-bold">Kelola Aplikasi</h2>
-        <button id="closeManageBtn" type="button" class="p-2 rounded-xl"><i data-lucide="x" class="w-5 h-5"></i></button>
+      <!-- Header Modal dengan Tab Navigasi -->
+      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-4">
+          <h2 class="font-display text-lg font-bold">Panel Developer</h2>
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1">
+            <button id="tabManageBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 text-blue-600 shadow-sm transition">Kelola App</button>
+            <button id="tabSettingsBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1.5">
+              <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+              <span>Setting</span>
+            </button>
+          </div>
+        </div>
+        <button id="closeManageBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div class="p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-6 text-sm">
+
+      <!-- Konten Tab 1: Kelola Aplikasi -->
+      <div id="tabManageContent" class="p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-6 text-sm">
         <form id="appForm" class="lg:col-span-6 space-y-3">
           <input id="editAppId" type="hidden" />
           <input id="appName" type="text" placeholder="Nama Aplikasi" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
@@ -206,6 +222,63 @@
           <div id="manageAppList" class="space-y-2 max-h-96 overflow-y-auto"></div>
         </div>
       </div>
+
+      <!-- Konten Tab 2: Setting Developer -->
+      <div id="tabSettingsContent" class="hidden p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-6 text-sm">
+        <!-- Kartu Ubah PIN -->
+        <div class="lg:col-span-7 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 p-5 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-display font-bold text-base flex items-center gap-2">
+                <i data-lucide="key-round" class="w-4 h-4 text-blue-600"></i>
+                <span>Ubah PIN Mode Developer</span>
+              </h3>
+              <p class="text-xs text-slate-500 mt-1">Gunakan 4–8 digit angka. PIN disimpan secara lokal di browser ini.</p>
+            </div>
+          </div>
+          <form id="changePinForm" class="space-y-3">
+            <div>
+              <label for="currentPinInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">PIN Lama</label>
+              <input id="currentPinInput" type="password" inputmode="numeric" placeholder="Masukkan PIN saat ini" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="newPinInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">PIN Baru</label>
+                <input id="newPinInput" type="password" inputmode="numeric" placeholder="4–8 digit angka" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+              </div>
+              <div>
+                <label for="confirmPinInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Konfirmasi PIN Baru</label>
+                <input id="confirmPinInput" type="password" inputmode="numeric" placeholder="Ulangi PIN baru" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button id="savePinBtn" type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white transition">Simpan PIN Baru</button>
+              <button id="resetPinBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-rose-600 border border-rose-200 dark:border-rose-900/60 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">Reset ke Default (1010)</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Kartu Sinkronisasi Cloud -->
+        <div class="lg:col-span-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/40 p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2">
+            <h3 class="font-display font-bold text-base flex items-center gap-2">
+              <i data-lucide="refresh-cw" class="w-4 h-4 text-emerald-600"></i>
+              <span>Sinkronisasi Sheets</span>
+            </h3>
+            <p class="text-xs text-slate-500">Tarik pembaruan katalog aplikasi terbaru dari Google Sheets secara manual.</p>
+          </div>
+          <div class="space-y-2">
+            <div class="text-xs px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+              <span class="text-slate-500">Status GAS</span>
+              <span id="gasStatusBadge" class="font-semibold text-emerald-600">Aktif</span>
+            </div>
+            <button id="manualSyncBtn" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-700 text-white transition">
+              <i data-lucide="cloud-download" class="w-4 h-4"></i>
+              <span>Sync Sekarang</span>
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -238,6 +311,7 @@
       const THEME_KEY = 'nexus_hub_theme_v1';
       const DEV_SESSION_KEY = 'nexus_hub_dev_session_v1';
       const DEV_PIN = '1010';
+      const DEV_PIN_STORAGE_KEY = 'nexus_hub_dev_pin_v1';
       const BASE_CATEGORIES = ['Semua', 'AI & Pendidikan', 'Administrasi', 'Pendidikan', 'Keislaman'];
 
       const state = {
@@ -256,7 +330,7 @@
       const $ = (id) => document.getElementById(id);
       const dom = {
         errorBanner: $('globalErrorBanner'), errorText: $('globalErrorText'), dismissErrorBtn: $('dismissErrorBtn'),
-        toast: $('toast'), modeBadge: $('modeBadge'), openManageBtn: $('openManageBtn'),
+        toast: $('toast'), modeBadge: $('modeBadge'), openManageBtn: $('openManageBtn'), openSettingsBtn: $('openSettingsBtn'),
         headerDevBtn: $('headerDevBtn'), headerDevLabel: $('headerDevLabel'), footerDevBtn: $('footerDevBtn'),
         themeToggleBtn: $('themeToggleBtn'), themeIcon: $('themeIcon'), themeLabel: $('themeLabel'),
         searchInput: $('searchInput'), categoryPills: $('categoryPills'), sortFilter: $('sortFilter'), statusFilter: $('statusFilter'),
@@ -266,6 +340,9 @@
         closeDetailBtn: $('closeDetailBtn'), closeDetailFooterBtn: $('closeDetailFooterBtn'),
         devModal: $('devModal'), devPinForm: $('devPinForm'), devPinInput: $('devPinInput'), closeDevBtn: $('closeDevBtn'), cancelDevBtn: $('cancelDevBtn'),
         manageModal: $('manageModal'), closeManageBtn: $('closeManageBtn'), appForm: $('appForm'), editAppId: $('editAppId'),
+        tabManageBtn: $('tabManageBtn'), tabSettingsBtn: $('tabSettingsBtn'), tabManageContent: $('tabManageContent'), tabSettingsContent: $('tabSettingsContent'),
+        changePinForm: $('changePinForm'), currentPinInput: $('currentPinInput'), newPinInput: $('newPinInput'), confirmPinInput: $('confirmPinInput'),
+        resetPinBtn: $('resetPinBtn'), manualSyncBtn: $('manualSyncBtn'), gasStatusBadge: $('gasStatusBadge'),
         appName: $('appName'), appCategory: $('appCategory'), appStatus: $('appStatus'), appUrl: $('appUrl'), appIcon: $('appIcon'),
         appPhoto: $('appPhoto'), appDesc: $('appDesc'), appTech: $('appTech'), appFeatures: $('appFeatures'), saveAppBtn: $('saveAppBtn'),
         resetFormBtn: $('resetFormBtn'), manageAppList: $('manageAppList'), restoreDefaultBtn: $('restoreDefaultBtn')
@@ -337,70 +414,78 @@
       function savePins() {
         try { localStorage.setItem(PINS_KEY, JSON.stringify(state.pinnedIds)); } catch (_) {}
       }
-function pruneOrphanedPins() {
-  const validIds = new Set((state.apps || []).map((a) => String(a.id)));
-  const filtered = (state.pinnedIds || []).filter((id) => validIds.has(String(id)));
-  if (filtered.length !== (state.pinnedIds || []).length) {
-    state.pinnedIds = filtered;
-    savePins();
-  }
-}
-      // Key penyimpanan PIN kustom di localStorage (fallback ke DEV_PIN bawaan)
-const DEV_PIN_STORAGE_KEY = 'nexus_hub_dev_pin_v1';
 
-/**
- * Mengambil PIN Mode Dev yang aktif saat ini.
- * @returns {string}
- */
-function getActiveDevPin() {
-  try {
-    const saved = localStorage.getItem(DEV_PIN_STORAGE_KEY);
-    if (saved && String(saved).trim().length >= 4) {
-      return String(saved).trim();
-    }
-  } catch (_) {}
-  return typeof DEV_PIN === 'string' ? DEV_PIN : '1010';
-}
+      function pruneOrphanedPins() {
+        const validIds = new Set((state.apps || []).map((a) => String(a.id)));
+        const filtered = (state.pinnedIds || []).filter((id) => validIds.has(String(id)));
+        if (filtered.length !== (state.pinnedIds || []).length) {
+          state.pinnedIds = filtered;
+          savePins();
+        }
+      }
 
-/**
- * Mengubah PIN Mode Dev setelah memverifikasi PIN lama.
- * @param {string} currentPin
- * @param {string} newPin
- * @param {string} confirmPin
- * @returns {{ ok: boolean, message: string }}
- */
-function changeDevPin(currentPin, newPin, confirmPin) {
-  const activePin = getActiveDevPin();
-  const cur = String(currentPin || '').trim();
-  const next = String(newPin || '').trim();
-  const conf = String(confirmPin || '').trim();
+      function getActiveDevPin() {
+        try {
+          const saved = localStorage.getItem(DEV_PIN_STORAGE_KEY);
+          if (saved && String(saved).trim().length >= 4) {
+            return String(saved).trim();
+          }
+        } catch (_) {}
+        return typeof DEV_PIN === 'string' ? DEV_PIN : '1010';
+      }
 
-  if (cur !== activePin) {
-    return { ok: false, message: 'PIN lama tidak sesuai.' };
-  }
-  if (!/^\d{4,8}$/.test(next)) {
-    return { ok: false, message: 'PIN baru harus 4–8 digit angka.' };
-  }
-  if (next !== conf) {
-    return { ok: false, message: 'Konfirmasi PIN baru tidak cocok.' };
-  }
+      function changeDevPin(currentPin, newPin, confirmPin) {
+        const activePin = getActiveDevPin();
+        const cur = String(currentPin || '').trim();
+        const next = String(newPin || '').trim();
+        const conf = String(confirmPin || '').trim();
 
-  try {
-    localStorage.setItem(DEV_PIN_STORAGE_KEY, next);
-    return { ok: true, message: 'PIN Mode Dev berhasil diubah.' };
-  } catch (_) {
-    return { ok: false, message: 'Gagal menyimpan PIN di browser.' };
-  }
-}
+        if (cur !== activePin) {
+          return { ok: false, message: 'PIN lama tidak sesuai.' };
+        }
+        if (!/^\d{4,8}$/.test(next)) {
+          return { ok: false, message: 'PIN baru harus 4–8 digit angka.' };
+        }
+        if (next !== conf) {
+          return { ok: false, message: 'Konfirmasi PIN baru tidak cocok.' };
+        }
 
-/**
- * Mengembalikan PIN Mode Dev ke default (DEV_PIN).
- */
-function resetDevPinToDefault() {
-  try {
-    localStorage.removeItem(DEV_PIN_STORAGE_KEY);
-  } catch (_) {}
-}
+        try {
+          localStorage.setItem(DEV_PIN_STORAGE_KEY, next);
+          return { ok: true, message: 'PIN Mode Dev berhasil diubah.' };
+        } catch (_) {
+          return { ok: false, message: 'Gagal menyimpan PIN di browser.' };
+        }
+      }
+
+      function resetDevPinToDefault() {
+        try {
+          localStorage.removeItem(DEV_PIN_STORAGE_KEY);
+        } catch (_) {}
+      }
+
+      function switchDevTab(tabName) {
+        const isSettings = tabName === 'settings';
+        dom.tabManageContent.classList.toggle('hidden', isSettings);
+        dom.tabSettingsContent.classList.toggle('hidden', !isSettings);
+
+        const activeClasses = ['bg-white', 'dark:bg-slate-900', 'text-blue-600', 'shadow-sm'];
+        const inactiveClasses = ['text-slate-600', 'dark:text-slate-400'];
+
+        if (isSettings) {
+          dom.tabSettingsBtn.classList.add(...activeClasses);
+          dom.tabSettingsBtn.classList.remove(...inactiveClasses);
+          dom.tabManageBtn.classList.remove(...activeClasses);
+          dom.tabManageBtn.classList.add(...inactiveClasses);
+        } else {
+          dom.tabManageBtn.classList.add(...activeClasses);
+          dom.tabManageBtn.classList.remove(...inactiveClasses);
+          dom.tabSettingsBtn.classList.remove(...activeClasses);
+          dom.tabSettingsBtn.classList.add(...inactiveClasses);
+        }
+        safeIcons();
+      }
+
       function isGasConfigured() {
         return Boolean(
           GAS_CONFIG.endpoint &&
@@ -410,7 +495,13 @@ function resetDevPinToDefault() {
       }
 
       async function fetchAppsFromGas(silent = true) {
-        if (!isGasConfigured()) return;
+        if (!isGasConfigured()) {
+          if (dom.gasStatusBadge) {
+            dom.gasStatusBadge.textContent = 'Belum Terhubung';
+            dom.gasStatusBadge.className = 'font-semibold text-amber-600';
+          }
+          return;
+        }
         try {
           const res = await fetch(`${GAS_CONFIG.endpoint.trim()}?t=${Date.now()}`, { cache: 'no-store' });
           const data = await res.json();
@@ -425,9 +516,14 @@ function resetDevPinToDefault() {
             renderCategoryPills();
             renderApps();
             if (!dom.manageModal.classList.contains('hidden')) renderManageList();
-            if (!silent) showToast('Katalog tersinkronisasi dari Sheets.', 'info');
+            if (!silent) showToast('Katalog tersinkronisasi dari Sheets.', 'success');
+          } else if (!silent) {
+            showToast('Data sudah paling mutakhir.', 'info');
           }
-        } catch (err) { console.warn('GAS fetch skipped:', err); }
+        } catch (err) {
+          console.warn('GAS fetch skipped:', err);
+          if (!silent) showToast('Gagal terhubung ke Google Sheets.', 'error');
+        }
       }
 
       async function postAppToGas(payload) {
@@ -534,6 +630,8 @@ function resetDevPinToDefault() {
         sessionStorage.setItem(DEV_SESSION_KEY, on ? '1' : '0');
         dom.openManageBtn.classList.toggle('hidden', !on);
         dom.openManageBtn.classList.toggle('inline-flex', on);
+        dom.openSettingsBtn.classList.toggle('hidden', !on);
+        dom.openSettingsBtn.classList.toggle('inline-flex', on);
         dom.headerDevLabel.textContent = on ? 'Keluar Dev' : 'Dev';
         dom.modeBadge.textContent = on ? 'Ruang Rancang' : 'Mode Pengunjung';
       }
@@ -592,11 +690,48 @@ function resetDevPinToDefault() {
             setDevMode(true);
             pruneOrphanedPins();
             renderManageList();
+            switchDevTab('manage');
             dom.manageModal.classList.remove('hidden');
           } else showToast('PIN salah.', 'error');
         });
-        dom.openManageBtn.addEventListener('click', () => { renderManageList(); dom.manageModal.classList.remove('hidden'); });
+        dom.openManageBtn.addEventListener('click', () => {
+          renderManageList();
+          switchDevTab('manage');
+          dom.manageModal.classList.remove('hidden');
+        });
+        dom.openSettingsBtn.addEventListener('click', () => {
+          switchDevTab('settings');
+          dom.manageModal.classList.remove('hidden');
+        });
+        dom.tabManageBtn.addEventListener('click', () => switchDevTab('manage'));
+        dom.tabSettingsBtn.addEventListener('click', () => switchDevTab('settings'));
         dom.closeManageBtn.addEventListener('click', () => dom.manageModal.classList.add('hidden'));
+
+        dom.changePinForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const result = changeDevPin(
+            dom.currentPinInput.value,
+            dom.newPinInput.value,
+            dom.confirmPinInput.value
+          );
+          if (result.ok) {
+            dom.changePinForm.reset();
+            showToast(result.message, 'success');
+          } else {
+            showToast(result.message, 'error');
+          }
+        });
+
+        dom.resetPinBtn.addEventListener('click', () => {
+          resetDevPinToDefault();
+          dom.changePinForm.reset();
+          showToast('PIN berhasil direset ke default (1010).', 'info');
+        });
+
+        dom.manualSyncBtn.addEventListener('click', () => {
+          fetchAppsFromGas(false);
+        });
+
         dom.closeDetailBtn.addEventListener('click', () => dom.detailModal.classList.add('hidden'));
         dom.closeDetailFooterBtn.addEventListener('click', () => dom.detailModal.classList.add('hidden'));
         dom.searchInput.addEventListener('input', () => { state.search = dom.searchInput.value; renderApps(); });
