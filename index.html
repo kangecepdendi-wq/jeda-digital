@@ -345,6 +345,62 @@ function pruneOrphanedPins() {
     savePins();
   }
 }
+      // Key penyimpanan PIN kustom di localStorage (fallback ke DEV_PIN bawaan)
+const DEV_PIN_STORAGE_KEY = 'nexus_hub_dev_pin_v1';
+
+/**
+ * Mengambil PIN Mode Dev yang aktif saat ini.
+ * @returns {string}
+ */
+function getActiveDevPin() {
+  try {
+    const saved = localStorage.getItem(DEV_PIN_STORAGE_KEY);
+    if (saved && String(saved).trim().length >= 4) {
+      return String(saved).trim();
+    }
+  } catch (_) {}
+  return typeof DEV_PIN === 'string' ? DEV_PIN : '1010';
+}
+
+/**
+ * Mengubah PIN Mode Dev setelah memverifikasi PIN lama.
+ * @param {string} currentPin
+ * @param {string} newPin
+ * @param {string} confirmPin
+ * @returns {{ ok: boolean, message: string }}
+ */
+function changeDevPin(currentPin, newPin, confirmPin) {
+  const activePin = getActiveDevPin();
+  const cur = String(currentPin || '').trim();
+  const next = String(newPin || '').trim();
+  const conf = String(confirmPin || '').trim();
+
+  if (cur !== activePin) {
+    return { ok: false, message: 'PIN lama tidak sesuai.' };
+  }
+  if (!/^\d{4,8}$/.test(next)) {
+    return { ok: false, message: 'PIN baru harus 4–8 digit angka.' };
+  }
+  if (next !== conf) {
+    return { ok: false, message: 'Konfirmasi PIN baru tidak cocok.' };
+  }
+
+  try {
+    localStorage.setItem(DEV_PIN_STORAGE_KEY, next);
+    return { ok: true, message: 'PIN Mode Dev berhasil diubah.' };
+  } catch (_) {
+    return { ok: false, message: 'Gagal menyimpan PIN di browser.' };
+  }
+}
+
+/**
+ * Mengembalikan PIN Mode Dev ke default (DEV_PIN).
+ */
+function resetDevPinToDefault() {
+  try {
+    localStorage.removeItem(DEV_PIN_STORAGE_KEY);
+  } catch (_) {}
+}
       function isGasConfigured() {
         return Boolean(
           GAS_CONFIG.endpoint &&
@@ -531,9 +587,10 @@ function pruneOrphanedPins() {
         dom.cancelDevBtn.addEventListener('click', () => dom.devModal.classList.add('hidden'));
         dom.devPinForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          if (dom.devPinInput.value.trim() === DEV_PIN) {
+          if (dom.devPinInput.value.trim() === getActiveDevPin()) {
             dom.devModal.classList.add('hidden');
             setDevMode(true);
+            pruneOrphanedPins();
             renderManageList();
             dom.manageModal.classList.remove('hidden');
           } else showToast('PIN salah.', 'error');
