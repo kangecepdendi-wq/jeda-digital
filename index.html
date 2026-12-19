@@ -18,119 +18,27 @@
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif']
-          },
-          colors: {
-            brand: {
-              50: '#eff6ff',
-              100: '#dbeafe',
-              500: '#3b82f6',
-              600: '#2563eb',
-              700: '#1d4ed8',
-              900: '#1e3a8a'
-            }
           }
         }
       }
     };
   </script>
-
   <script src="https://unpkg.com/lucide@latest"></script>
-
   <style>
-    :root {
-      --accent-from: #2563eb;
-      --accent-to: #0284c7;
-      --accent-solid: #2563eb;
-      --accent-hover: #1d4ed8;
-    }
-    html[data-accent="emerald"] {
-      --accent-from: #059669;
-      --accent-to: #0d9488;
-      --accent-solid: #059669;
-      --accent-hover: #047857;
-    }
-    html[data-accent="indigo"] {
-      --accent-from: #4f46e5;
-      --accent-to: #2563eb;
-      --accent-solid: #4f46e5;
-      --accent-hover: #4338ca;
-    }
-    html[data-accent="amber"] {
-      --accent-from: #d97706;
-      --accent-to: #ea580c;
-      --accent-solid: #d97706;
-      --accent-hover: #b45309;
-    }
-    html[data-accent="rose"] {
-      --accent-from: #e11d48;
-      --accent-to: #db2777;
-      --accent-solid: #e11d48;
-      --accent-hover: #be123c;
-    }
-    html[data-accent="cyan"] {
-      --accent-from: #0891b2;
-      --accent-to: #2563eb;
-      --accent-solid: #0891b2;
-      --accent-hover: #0e7490;
-    }
-    .edtech-bg {
-      background-color: #f4f7fb;
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(37, 99, 235, 0.10), transparent 36%),
-        radial-gradient(circle at 88% 14%, rgba(14, 165, 233, 0.09), transparent 34%),
-        radial-gradient(rgba(30, 64, 175, 0.13) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 24px 24px;
-    }
-    html.dark .edtech-bg {
-      background-color: #070d1a;
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(59, 130, 246, 0.16), transparent 38%),
-        radial-gradient(circle at 88% 14%, rgba(6, 182, 212, 0.12), transparent 36%),
-        radial-gradient(rgba(148, 163, 184, 0.12) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 24px 24px;
-    }
-    .edtech-banner {
-      background: linear-gradient(120deg, #0b2568 0%, var(--accent-from) 54%, var(--accent-to) 100%);
-      position: relative;
-      overflow: hidden;
-    }
-    .edtech-banner::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-      background-size: 32px 32px;
-      pointer-events: none;
-    }
-    .app-card {
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-    .app-card:hover {
-      transform: translateY(-3px);
-    }
-    .modal-backdrop {
-      animation: fadeIn 0.16s ease-out;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
+    .edtech-bg { background-color: #f4f7fb; }
+    html.dark .edtech-bg { background-color: #070d1a; }
+    .edtech-banner { background: linear-gradient(120deg, #0b2568 0%, #2563eb 54%, #0284c7 100%); }
+    .modal-backdrop { animation: fadeIn 0.16s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   </style>
 </head>
 <body class="edtech-bg min-h-screen text-slate-800 dark:text-slate-100 flex flex-col antialiased">
-
-  <!-- Banner Error Global -->
   <div id="globalErrorBanner" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] w-[92%] max-w-xl rounded-xl bg-rose-600 text-white px-4 py-3 shadow-xl flex items-center justify-between gap-3 text-xs sm:text-sm">
     <span id="globalErrorText" class="font-medium">Terjadi kesalahan pada aplikasi.</span>
     <button id="dismissErrorBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 font-semibold shrink-0">Tutup</button>
   </div>
+  <div id="toast" class="hidden fixed top-5 right-5 z-[90] max-w-sm rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg"></div>
 
-  <!-- Toast Notifikasi -->
-  <div id="toast" class="hidden fixed top-5 right-5 z-[90] max-w-sm rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg transition-all"></div>
-
-  <!-- Header -->
   <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-950/85 border-b border-slate-200/80 dark:border-slate-800/80">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
       <a href="#top" class="flex items-center gap-3 min-w-0">
@@ -140,9 +48,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-2">
             <span class="font-extrabold tracking-tight text-slate-900 dark:text-white truncate">Nexus Hub</span>
-            <span id="modeBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">
-              Mode Pengunjung
-            </span>
+            <span id="modeBadge" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300">Mode Pengunjung</span>
           </div>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Menghubungkan niat, data, dan langkah nyata.</p>
         </div>
@@ -153,18 +59,11 @@
           <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
           <span>Kelola App</span>
         </button>
-
-        <button id="islamicMenuBtn" type="button" title="Menu Keislaman" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-emerald-200 dark:border-emerald-800/70 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition">
-          <i data-lucide="moon-star" class="w-4 h-4"></i>
-          <span class="hidden sm:inline">Keislaman</span>
-        </button>
-
-        <button id="headerDevBtn" type="button" title="Mode Pengembang (Alt+Shift+D)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
-          <i data-lucide="code-2" class="w-4 h-4 text-blue-600 dark:text-sky-400"></i>
+        <button id="headerDevBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+          <i data-lucide="code-2" class="w-4 h-4 text-blue-600"></i>
           <span id="headerDevLabel">Dev</span>
         </button>
-
-        <button id="themeToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+        <button id="themeToggleBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
           <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
           <span id="themeLabel" class="hidden md:inline">Mode Malam</span>
         </button>
@@ -172,58 +71,32 @@
     </div>
   </header>
 
-  <!-- Konten Utama -->
   <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
-
-    <!-- Hero Banner EdTech -->
     <section class="edtech-banner rounded-3xl p-6 sm:p-8 lg:p-10 text-white shadow-xl">
-      <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         <div class="lg:col-span-7 space-y-3">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold">
             <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-            <span>Katalog Karya · Alat Bantu Berpikir &amp; Mengabdi</span>
+            <span>Katalog Karya · Sheets Sync</span>
             <span id="liveAppsBadge" class="px-2 py-0.5 rounded-full bg-emerald-400/25 text-emerald-100 text-[11px]">0 Live</span>
           </div>
-          <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
-            Satu Titik Temu untuk Karya yang Bermanfaat.
-          </h1>
-          <p class="text-sm sm:text-base text-blue-100 max-w-2xl leading-relaxed">
-            Teknologi yang baik tidak berisik; ia memberi ruang bagi guru, siswa, dan pengelola untuk fokus pada makna di balik setiap proses.
-          </p>
+          <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">Satu Titik Temu untuk Karya yang Bermanfaat.</h1>
         </div>
-
         <div class="lg:col-span-5">
-          <label for="searchInput" class="sr-only">Cari aplikasi</label>
-          <div class="relative">
-            <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input
-              id="searchInput"
-              type="search"
-              placeholder="Cari gagasan, alat bantu, atau jejak teknologi..."
-              class="w-full pl-11 pr-10 py-3.5 rounded-2xl bg-white text-slate-900 placeholder-slate-400 text-sm shadow-lg focus:outline-none focus:ring-4 focus:ring-sky-300/50"
-            />
-            <button id="clearSearchBtn" type="button" title="Bersihkan pencarian" class="hidden absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-400 hover:text-slate-700">
-              <i data-lucide="x" class="w-4 h-4"></i>
-            </button>
-          </div>
+          <input id="searchInput" type="search" placeholder="Cari aplikasi..." class="w-full px-4 py-3.5 rounded-2xl bg-white text-slate-900 text-sm shadow-lg focus:outline-none" />
         </div>
       </div>
     </section>
 
-    <!-- Filter Kategori & Status -->
     <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
-      <div id="categoryPills" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Kategori"></div>
-
+      <div id="categoryPills" class="flex flex-wrap items-center gap-2"></div>
       <div class="flex flex-wrap items-center gap-2">
-        <label for="sortFilter" class="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">Urutkan:</label>
-        <select id="sortFilter" class="px-3 py-2 rounded-xl text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <select id="sortFilter" class="px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
           <option value="default">Default (Pin dulu)</option>
           <option value="live">Status Live</option>
           <option value="az">Nama (A–Z)</option>
         </select>
-
-        <label for="statusFilter" class="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0">Status:</label>
-        <select id="statusFilter" class="px-3 py-2 rounded-xl text-sm font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500">
+        <select id="statusFilter" class="px-3 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
           <option value="Semua">Semua Status</option>
           <option value="Live">Live</option>
           <option value="Beta">Beta</option>
@@ -232,313 +105,110 @@
       </div>
     </section>
 
-    <!-- Grid Aplikasi -->
     <section>
       <div id="appsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
-
-      <!-- Empty State -->
-      <div id="emptyState" class="hidden rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
-        <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center mx-auto">
-        <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white">Belum ada jejak yang sejalan.</h2>
-        <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto">Kadang yang dicari belum hadir di rak ini—coba longgarkan kata kunci atau kembalikan saringan ke semula.</p>
-        <button id="resetFiltersBtn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white transition">
-          <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-          <span>Kembalikan Saringan</span>
-        </button>
+      <div id="emptyState" class="hidden rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-10 text-center space-y-3">
+        <h2 class="font-display text-lg font-bold">Belum ada aplikasi yang cocok.</h2>
+        <button id="resetFiltersBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white">Reset Filter</button>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-950/75 backdrop-blur-xs mt-10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="font-semibold text-slate-700 dark:text-slate-200">Nexus Hub</span>
-        <span>·</span>
-        <span id="appCountLabel">0 dari 0 aplikasi</span>
-        <span class="hidden md:inline">·</span>
-        <span class="hidden md:inline">Dibangun dengan ikhtiar berkelanjutan — alat boleh berganti, tujuan tetap menguatkan manusia.</span>
-      </div>
-      <div class="flex items-center gap-3">
-        <button id="footerDevBtn" type="button" class="font-semibold text-blue-600 dark:text-sky-400 hover:underline">
-          Mode Pengembang
-        </button>
-      </div>
+  <footer class="border-t border-slate-200/80 dark:border-slate-800/80 bg-white/75 dark:bg-slate-950/75 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex items-center justify-between text-xs text-slate-500">
+      <span id="appCountLabel">0 dari 0 aplikasi</span>
+      <button id="footerDevBtn" type="button" class="font-semibold text-blue-600 hover:underline">Mode Pengembang</button>
     </div>
   </footer>
 
-  <!-- Modal Detail Aplikasi -->
-  <div id="detailModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
-    <div class="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-start justify-between gap-3">
+  <!-- Modal Detail -->
+  <div id="detailModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 p-4 flex items-center justify-center">
+    <div class="w-full max-w-xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
         <div>
-          <h2 id="detailTitle" class="font-display text-lg font-bold text-slate-900 dark:text-white">Detail Aplikasi</h2>
-          <p id="detailMeta" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"></p>
+          <h2 id="detailTitle" class="font-display text-lg font-bold">Detail</h2>
+          <p id="detailMeta" class="text-xs text-slate-500"></p>
         </div>
-        <button id="closeDetailBtn" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <button id="closeDetailBtn" type="button" class="p-2 rounded-xl"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="p-6 space-y-4 text-sm">
-        <p id="detailDesc" class="text-slate-600 dark:text-slate-300 leading-relaxed"></p>
-        <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Fitur Utama</h3>
-          <ul id="detailFeatures" class="list-disc list-inside space-y-1 text-slate-700 dark:text-slate-200"></ul>
-        </div>
-        <div>
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Teknologi</h3>
-          <div id="detailTech" class="flex flex-wrap gap-1.5"></div>
-        </div>
+        <img id="detailPhoto" src="" alt="" class="hidden w-full h-44 object-cover rounded-xl border border-slate-200 dark:border-slate-800" />
+        <p id="detailDesc" class="text-slate-600 dark:text-slate-300"></p>
+        <ul id="detailFeatures" class="list-disc list-inside space-y-1"></ul>
+        <div id="detailTech" class="flex flex-wrap gap-1.5"></div>
       </div>
-      <div class="px-6 py-4 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-end gap-2">
-        <button id="closeDetailFooterBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
-          Tutup
-        </button>
-        <a id="detailOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white transition">
-          <span>Buka Aplikasi</span>
-          <i data-lucide="external-link" class="w-4 h-4"></i>
-        </a>
-        <button id="detailCopyLinkBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
-          <i data-lucide="copy" class="w-4 h-4"></i>
-          <span>Salin Link</span>
-        </button>
+      <div class="px-6 py-4 bg-slate-50 dark:bg-slate-950/60 flex justify-end gap-2">
+        <button id="closeDetailFooterBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700">Tutup</button>
+        <a id="detailOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white">Buka Aplikasi</a>
       </div>
     </div>
   </div>
 
-  <!-- Modal PIN Mode Pengembang -->
-  <div id="devModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="devModalTitle">
-    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+  <!-- Modal PIN Dev -->
+  <div id="devModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 p-4 flex items-center justify-center">
+    <div class="w-full max-w-sm rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden">
       <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-        <h2 id="devModalTitle" class="font-display font-bold text-slate-900 dark:text-white">Masuk Mode Pengembang</h2>
-        <button id="closeDevBtn" type="button" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <h2 class="font-display font-bold">Masuk Mode Pengembang</h2>
+        <button id="closeDevBtn" type="button" class="p-1.5 rounded-lg"><i data-lucide="x" class="w-4 h-4"></i></button>
       </div>
       <form id="devPinForm" class="p-5 space-y-4">
-        <div>
-          <label for="devPinInput" class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">PIN Pengembang</label>
-          <input id="devPinInput" type="password" inputmode="numeric" autocomplete="off" placeholder="Masukkan PIN" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500" required />
-        </div>
-        <div class="flex items-center justify-end gap-2">
-          <button id="cancelDevBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">Batal</button>
-          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white">Masuk</button>
+        <input id="devPinInput" type="password" inputmode="numeric" placeholder="PIN (default: 1010)" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" required />
+        <div class="flex justify-end gap-2">
+          <button id="cancelDevBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white">Masuk</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal Kelola Aplikasi (Mode Pengembang) -->
-  <div id="manageModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="manageModalTitle">
-    <div class="w-full max-w-4xl max-h-[90vh] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
+  <!-- Modal Kelola -->
+  <div id="manageModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 p-4 flex items-center justify-center">
+    <div class="w-full max-w-4xl max-h-[90vh] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden">
       <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-        <div>
-          <h2 id="manageModalTitle" class="font-display text-lg font-bold text-slate-900 dark:text-white">Kelola Aplikasi</h2>
-          <p class="text-xs text-slate-500 dark:text-slate-400">Tambah, edit, hapus, atau export/import JSON katalog.</p>
-        </div>
-        <button id="closeManageBtn" type="button" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+        <h2 class="font-display text-lg font-bold">Kelola Aplikasi</h2>
+        <button id="closeManageBtn" type="button" class="p-2 rounded-xl"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="p-6 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-6 text-sm">
         <form id="appForm" class="lg:col-span-6 space-y-3">
           <input id="editAppId" type="hidden" />
-          <div>
-            <label for="appName" class="block text-xs font-semibold mb-1">Nama Aplikasi</label>
-            <input id="appName" type="text" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
-          </div>
+          <input id="appName" type="text" placeholder="Nama Aplikasi" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
           <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label for="appCategory" class="block text-xs font-semibold mb-1">Kategori</label>
-              <select id="appCategory" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <option value="AI & Pendidikan">AI &amp; Pendidikan</option>
-                <option value="Administrasi">Administrasi</option>
-                <option value="Pendidikan">Pendidikan</option>
-                <option value="Keislaman">Keislaman</option>
-              </select>
-            </div>
-            <div>
-              <label for="appStatus" class="block text-xs font-semibold mb-1">Status</label>
-              <select id="appStatus" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
-                <option value="Live">Live</option>
-                <option value="Beta">Beta</option>
-                <option value="Development">Development</option>
-              </select>
-            </div>
+            <select id="appCategory" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="AI & Pendidikan">AI &amp; Pendidikan</option>
+              <option value="Administrasi">Administrasi</option>
+              <option value="Pendidikan">Pendidikan</option>
+              <option value="Keislaman">Keislaman</option>
+            </select>
+            <select id="appStatus" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <option value="Live">Live</option>
+              <option value="Beta">Beta</option>
+              <option value="Development">Development</option>
+            </select>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div class="sm:col-span-2">
-              <label for="appUrl" class="block text-xs font-semibold mb-1">URL Aplikasi</label>
-              <input id="appUrl" type="text" placeholder="https://..." class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
-            </div>
-            <div>
-              <label for="appIcon" class="block text-xs font-semibold mb-1">Ikon Lucide</label>
-              <input id="appIcon" type="text" value="app-window" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
-            </div>
+          <div class="grid grid-cols-3 gap-3">
+            <input id="appUrl" type="text" placeholder="https://..." class="col-span-2 px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+            <input id="appIcon" type="text" value="app-window" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
           </div>
-          <div>
-            <label for="appDesc" class="block text-xs font-semibold mb-1">Deskripsi Singkat</label>
-            <textarea id="appDesc" rows="2" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
-          </div>
-          <div>
-            <label for="appTech" class="block text-xs font-semibold mb-1">Tech Stack (pisah koma)</label>
-            <input id="appTech" type="text" placeholder="HTML/JS, Tailwind" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
-          </div>
-          <div>
-            <label for="appFeatures" class="block text-xs font-semibold mb-1">Fitur Utama (1 baris = 1 fitur)</label>
-            <textarea id="appFeatures" rows="3" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
-          </div>
-          <div class="flex items-center gap-2 pt-1">
-            <button id="saveAppBtn" type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 hover:bg-blue-700 text-white">Simpan Aplikasi</button>
-            <button id="resetFormBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700">Reset Form</button>
+          <input id="appPhoto" type="text" placeholder="URL Foto Aplikasi (disarankan untuk Sheets)" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          <textarea id="appDesc" rows="2" placeholder="Deskripsi singkat" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
+          <input id="appTech" type="text" placeholder="Tech Stack (pisah koma)" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700" />
+          <textarea id="appFeatures" rows="3" placeholder="Fitur Utama (1 baris = 1 fitur)" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
+          <div class="flex gap-2">
+            <button id="saveAppBtn" type="submit" class="px-4 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white">Simpan Aplikasi</button>
+            <button id="resetFormBtn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700">Reset</button>
           </div>
         </form>
-
-        <div class="lg:col-span-6 space-y-4">
-          <!-- Pengaturan Tema Khusus Mode Pengembang -->
-          <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tema Portal (Dev)</h3>
-              <span class="text-[11px] text-slate-400">Tersimpan otomatis</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label for="devThemeMode" class="block text-[11px] font-semibold mb-1">Mode Tampilan</label>
-                <select id="devThemeMode" class="w-full px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                  <option value="light">Mode Siang</option>
-                  <option value="dark">Mode Malam</option>
-                </select>
-              </div>
-              <div>
-                <label for="devAccentColor" class="block text-[11px] font-semibold mb-1">Aksen Warna</label>
-                <select id="devAccentColor" class="w-full px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
-                  <option value="blue">Biru EdTech</option>
-                  <option value="emerald">Zamrud</option>
-                  <option value="indigo">Indigo</option>
-                  <option value="amber">Amber / Emas</option>
-                  <option value="rose">Rose / Mawar</option>
-                  <option value="cyan">Cyan / Sian</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
+        <div class="lg:col-span-6 space-y-3">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Daftar Aplikasi</h3>
-            <button id="restoreDefaultBtn" type="button" class="text-xs font-semibold text-rose-600 dark:text-rose-400 hover:underline">Reset Bawaan</button>
+            <h3 class="text-xs font-bold uppercase text-slate-500">Daftar Aplikasi</h3>
+            <button id="restoreDefaultBtn" type="button" class="text-xs font-semibold text-rose-600 hover:underline">Reset Bawaan</button>
           </div>
-          <div id="manageAppList" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
-
-          <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label for="jsonOutput" class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">JSON / APPS_DATA</label>
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <button id="exportJsonBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800">Export</button>
-                <button id="copyConstBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-sky-300">Copy APPS_DATA</button>
-                <button id="importJsonBtn" type="button" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-600 text-white">Import</button>
-              </div>
-            </div>
-            <textarea id="jsonOutput" rows="5" placeholder="JSON akan muncul di sini atau tempel JSON untuk diimpor..." class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700"></textarea>
-          </div>
+          <div id="manageAppList" class="space-y-2 max-h-96 overflow-y-auto"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal Menu Keislaman -->
-  <div id="islamicModal" class="modal-backdrop hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-4 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="islamicTitle">
-    <div class="w-full max-w-2xl max-h-[88vh] rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
-      <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3 bg-gradient-to-r from-emerald-600 to-teal-600 text-white">
-        <div class="flex items-center gap-2.5">
-          <i data-lucide="moon-star" class="w-5 h-5"></i>
-          <div>
-            <h2 id="islamicTitle" class="font-bold leading-tight">Menu Keislaman</h2>
-            <p id="islamicLocationText" class="text-[11px] text-emerald-100">Jeda sejenak di tengah kesibukan: waktu, dzikir, doa, dan tanggung jawab.</p>
-          </div>
-        </div>
-        <button id="closeIslamicBtn" type="button" class="p-2 rounded-xl hover:bg-white/15 transition">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-
-      <div class="px-6 pt-4 border-b border-slate-100 dark:border-slate-800 flex items-center gap-2 flex-wrap">
-        <button type="button" data-islamic-tab="prayer" class="islamic-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white">Jadwal Sholat</button>
-        <button type="button" data-islamic-tab="dzikir" class="islamic-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Dzikir Pagi/Petang</button>
-        <button type="button" data-islamic-tab="doa" class="islamic-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Doa Harian</button>
-        <button type="button" data-islamic-tab="zakat" class="islamic-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">Kalkulator Zakat</button>
-      </div>
-
-      <div class="p-6 overflow-y-auto space-y-4 text-sm">
-        <div id="islamicPanelPrayer" class="space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p id="hijriDateText" class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">Memuat tanggal Hijriah...</p>
-              <p id="nextPrayerCountdown" class="tabular-nums text-[11px] text-slate-500 dark:text-slate-400">Menghitung sholat berikutnya...</p>
-            </div>
-            <button id="refreshPrayerBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100">
-              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
-              <span>Gunakan Lokasi Saya</span>
-            </button>
-          </div>
-          <div id="prayerTimesGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
-        </div>
-
-        <div id="islamicPanelDzikir" class="hidden space-y-3">
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Sayyidul Istighfar</span>
-              <span class="text-[11px] text-slate-400">1x Pagi &amp; Petang</span>
-            </div>
-            <p class="text-right text-lg leading-loose font-semibold text-slate-900 dark:text-white" dir="rtl">اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ</p>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Ya Allah, Engkaulah Tuhanku, tidak ada tuhan yang berhak disembah selain Engkau; Engkau menciptakanku dan aku adalah hamba-Mu.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Tasbih, Tahmid &amp; Takbir</span>
-              <span class="text-[11px] text-slate-400">33x</span>
-            </div>
-            <p class="text-right text-lg leading-loose font-semibold text-slate-900 dark:text-white" dir="rtl">سُبْحَانَ اللَّهِ وَبِحَمْدِهِ</p>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Maha Suci Allah dan dengan memuji kepada-Nya.</p>
-          </div>
-        </div>
-
-        <div id="islamicPanelDoa" class="hidden space-y-3">
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 space-y-1.5">
-            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Doa Memohon Ilmu Bermanfaat</span>
-            <p class="text-right text-lg leading-loose font-semibold text-slate-900 dark:text-white" dir="rtl">اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا</p>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Ya Allah, sungguh aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 space-y-1.5">
-            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Doa Kebaikan Dunia &amp; Akhirat</span>
-            <p class="text-right text-lg leading-loose font-semibold text-slate-900 dark:text-white" dir="rtl">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ</p>
-            <p class="text-xs text-slate-600 dark:text-slate-300">Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, serta lindungilah kami dari azab neraka.</p>
-          </div>
-        </div>
-
-        <div id="islamicPanelZakat" class="hidden space-y-4">
-          <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-800/60 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">Zakat Mal / Penghasilan (2,5%)</h3>
-              <span class="text-[11px] text-slate-500 dark:text-slate-400">Nishab acuan: Rp 85.000.000</span>
-            </div>
-            <p class="text-[11px] text-emerald-800/80 dark:text-emerald-200/80">Harta yang ditunaikan haknya tidak pernah berkurang; ia menata ulang keberkahan.</p>
-            <div>
-              <label for="zakatWealthInput" class="block text-xs font-semibold mb-1">Total Harta / Tabungan / Penghasilan (Rp)</label>
-              <input id="zakatWealthInput" type="number" min="0" step="100000" placeholder="Contoh: 100000000" class="w-full px-3.5 py-2 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-            </div>
-            <div class="flex items-center justify-between pt-1">
-              <span id="zakatStatusText" class="text-xs font-medium text-slate-600 dark:text-slate-300">Masukkan nominal untuk menghitung.</span>
-              <span id="zakatResultText" class="tabular-nums text-base font-extrabold text-emerald-700 dark:text-emerald-300">Rp 0</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       DATA APLIKASI AWAL (Silakan edit URL, status, atau tambah item di sini)
-       ===================================================================== -->
   <script>
     const APPS_DATA = [
       {
@@ -547,57 +217,25 @@
         category: 'AI & Pendidikan',
         status: 'Live',
         url: 'https://perangkatajar-ai.netlify.app/',
-        shortDescription: 'Generator dokumen perangkat ajar berbasis kurikulum (Modul Ajar, TP/KKTP, ATP, Prota/Promes, LKPD, hingga Bank Soal HOTS) dengan ekspor ke format .DOC dan PDF.',
-        fullDescription: 'Asisten penyusunan administrasi pembelajaran berbasis AI yang membantu guru menyusun Modul Ajar, TP/KKTP, ATP, Prota/Promes, LKPD, serta Bank Soal HOTS secara terstruktur.',
-        features: ['Generate Modul Ajar, ATP, TP/KKTP, Prota/Promes & LKPD', 'Bank Soal HOTS siap pakai', 'Ekspor dokumen ke .DOC dan PDF'],
-        techStack: ['AI', 'Netlify', 'HTML/JS'],
+        photo: '',
+        shortDescription: 'Generator dokumen perangkat ajar berbasis kurikulum.',
+        fullDescription: 'Asisten penyusunan administrasi pembelajaran berbasis AI.',
+        features: ['Modul Ajar & ATP', 'Bank Soal HOTS', 'Ekspor .DOC & PDF'],
+        techStack: ['AI', 'Netlify'],
         icon: 'sparkles'
-      },
-      {
-        id: 'si-absen-yft',
-        name: 'Si-Absen YFT',
-        category: 'Administrasi',
-        status: 'Live',
-        url: '#',
-        shortDescription: 'Sistem absensi guru terpadu dengan validasi GPS geofencing, foto selfie watermark, autentikasi NIP/NPK/Peg.ID, impor Excel, dan sinkronisasi dua arah ke Google Sheets.',
-        fullDescription: 'Aplikasi presensi tenaga pendidik dengan kontrol lokasi geofencing, bukti selfie ber-watermark, verifikasi identitas pegawai, serta integrasi langsung ke Google Sheets.',
-        features: ['Validasi GPS geofencing', 'Foto selfie watermark & autentikasi NIP/NPK/Peg.ID', 'Impor Excel & sinkronisasi dua arah Google Sheets'],
-        techStack: ['Google Apps Script', 'Google Sheets', 'HTML/JS'],
-        icon: 'clipboard-check'
-      },
-      {
-        id: 'sim-madrasah-terpadu',
-        name: 'SIM Madrasah Terpadu',
-        category: 'Administrasi',
-        status: 'Development',
-        url: '#',
-        shortDescription: 'Sistem informasi manajemen madrasah multi-lembaga mencakup penjadwalan anti-bentrok, pembuatan SKBM, persuratan, supervisi akademik, kesiswaan, dan inventaris.',
-        fullDescription: 'Platform manajemen terpadu untuk kebutuhan operasional madrasah multi-lembaga dari penjadwalan hingga pelaporan supervisi dan inventaris.',
-        features: ['Penjadwalan anti-bentrok & SKBM', 'Persuratan & supervisi akademik', 'Manajemen kesiswaan dan inventaris'],
-        techStack: ['Google Apps Script', 'HTML/JS'],
-        icon: 'building-2'
-      },
-      {
-        id: 'kodenusa-studio',
-        name: 'KodeNusa Studio',
-        category: 'Pendidikan',
-        status: 'Beta',
-        url: '#',
-        shortDescription: 'Platform pembelajaran informatika dan coding interaktif berbasis web.',
-        fullDescription: 'Ruang belajar interaktif untuk melatih logika pemrograman, algoritma, dan praktik coding langsung di browser.',
-        features: ['Latihan kode interaktif berbasis web', 'Alur belajar informatika bertahap', 'Antarmuka ringan tanpa instalasi'],
-        techStack: ['Google Apps Script', 'HTML/JS'],
-        icon: 'code-2'
       }
     ];
-  </script>
 
-  <script>
+    const GAS_CONFIG = {
+      endpoint: 'https://script.google.com/macros/s/AKfycbwOxs7pFRBXblZOofPsfmD6zNOSega_OCwFqVuiCSAQezHOiIUvi6qQCN-qAwOgiK49/exec',
+      token: 'GANTI_DENGAN_TOKEN_RAHASIA_ANDA',
+      pollIntervalMs: 20000
+    };
+
     (function () {
       const STORAGE_KEY = 'nexus_hub_apps_v1';
       const PINS_KEY = 'nexus_hub_pins_v1';
       const THEME_KEY = 'nexus_hub_theme_v1';
-      const ACCENT_KEY = 'nexus_hub_accent_v1';
       const DEV_SESSION_KEY = 'nexus_hub_dev_session_v1';
       const DEV_PIN = '1010';
       const BASE_CATEGORIES = ['Semua', 'AI & Pendidikan', 'Administrasi', 'Pendidikan', 'Keislaman'];
@@ -610,940 +248,333 @@
         status: 'Semua',
         sort: 'default',
         isDev: false,
-        lastFocused: null
+        lastFocused: null,
+        gasSyncTimer: null,
+        lastGasSignature: ''
       };
 
       const $ = (id) => document.getElementById(id);
-
       const dom = {
-        errorBanner: $('globalErrorBanner'),
-        errorText: $('globalErrorText'),
-        dismissErrorBtn: $('dismissErrorBtn'),
-        toast: $('toast'),
-        modeBadge: $('modeBadge'),
-        openManageBtn: $('openManageBtn'),
-        islamicMenuBtn: $('islamicMenuBtn'),
-        islamicModal: $('islamicModal'),
-        closeIslamicBtn: $('closeIslamicBtn'),
-        islamicLocationText: $('islamicLocationText'),
-        hijriDateText: $('hijriDateText'),
-        nextPrayerCountdown: $('nextPrayerCountdown'),
-        prayerTimesGrid: $('prayerTimesGrid'),
-        refreshPrayerBtn: $('refreshPrayerBtn'),
-        zakatWealthInput: $('zakatWealthInput'),
-        zakatStatusText: $('zakatStatusText'),
-        zakatResultText: $('zakatResultText'),
-        headerDevBtn: $('headerDevBtn'),
-        headerDevLabel: $('headerDevLabel'),
-        footerDevBtn: $('footerDevBtn'),
-        themeToggleBtn: $('themeToggleBtn'),
-        themeIcon: $('themeIcon'),
-        themeLabel: $('themeLabel'),
-        searchInput: $('searchInput'),
-        clearSearchBtn: $('clearSearchBtn'),
-        categoryPills: $('categoryPills'),
-        sortFilter: $('sortFilter'),
-        statusFilter: $('statusFilter'),
-        appsGrid: $('appsGrid'),
-        emptyState: $('emptyState'),
-        resetFiltersBtn: $('resetFiltersBtn'),
-        appCountLabel: $('appCountLabel'),
-        detailModal: $('detailModal'),
-        detailTitle: $('detailTitle'),
-        detailMeta: $('detailMeta'),
-        detailDesc: $('detailDesc'),
-        detailFeatures: $('detailFeatures'),
-        detailTech: $('detailTech'),
-        detailOpenLink: $('detailOpenLink'),
-        detailCopyLinkBtn: $('detailCopyLinkBtn'),
-        closeDetailBtn: $('closeDetailBtn'),
-        closeDetailFooterBtn: $('closeDetailFooterBtn'),
-        devModal: $('devModal'),
-        devPinForm: $('devPinForm'),
-        devPinInput: $('devPinInput'),
-        closeDevBtn: $('closeDevBtn'),
-        cancelDevBtn: $('cancelDevBtn'),
-        manageModal: $('manageModal'),
-        closeManageBtn: $('closeManageBtn'),
-        appForm: $('appForm'),
-        editAppId: $('editAppId'),
-        appName: $('appName'),
-        appCategory: $('appCategory'),
-        appStatus: $('appStatus'),
-        appUrl: $('appUrl'),
-        appDesc: $('appDesc'),
-        appTech: $('appTech'),
-        appIcon: $('appIcon'),
-        appFeatures: $('appFeatures'),
-        saveAppBtn: $('saveAppBtn'),
-        resetFormBtn: $('resetFormBtn'),
-        manageAppList: $('manageAppList'),
-        restoreDefaultBtn: $('restoreDefaultBtn'),
-        devThemeMode: $('devThemeMode'),
-        devAccentColor: $('devAccentColor'),
-        jsonOutput: $('jsonOutput'),
-        exportJsonBtn: $('exportJsonBtn'),
-        copyConstBtn: $('copyConstBtn'),
-        importJsonBtn: $('importJsonBtn')
+        errorBanner: $('globalErrorBanner'), errorText: $('globalErrorText'), dismissErrorBtn: $('dismissErrorBtn'),
+        toast: $('toast'), modeBadge: $('modeBadge'), openManageBtn: $('openManageBtn'),
+        headerDevBtn: $('headerDevBtn'), headerDevLabel: $('headerDevLabel'), footerDevBtn: $('footerDevBtn'),
+        themeToggleBtn: $('themeToggleBtn'), themeIcon: $('themeIcon'), themeLabel: $('themeLabel'),
+        searchInput: $('searchInput'), categoryPills: $('categoryPills'), sortFilter: $('sortFilter'), statusFilter: $('statusFilter'),
+        appsGrid: $('appsGrid'), emptyState: $('emptyState'), resetFiltersBtn: $('resetFiltersBtn'), appCountLabel: $('appCountLabel'),
+        detailModal: $('detailModal'), detailTitle: $('detailTitle'), detailMeta: $('detailMeta'), detailPhoto: $('detailPhoto'),
+        detailDesc: $('detailDesc'), detailFeatures: $('detailFeatures'), detailTech: $('detailTech'), detailOpenLink: $('detailOpenLink'),
+        closeDetailBtn: $('closeDetailBtn'), closeDetailFooterBtn: $('closeDetailFooterBtn'),
+        devModal: $('devModal'), devPinForm: $('devPinForm'), devPinInput: $('devPinInput'), closeDevBtn: $('closeDevBtn'), cancelDevBtn: $('cancelDevBtn'),
+        manageModal: $('manageModal'), closeManageBtn: $('closeManageBtn'), appForm: $('appForm'), editAppId: $('editAppId'),
+        appName: $('appName'), appCategory: $('appCategory'), appStatus: $('appStatus'), appUrl: $('appUrl'), appIcon: $('appIcon'),
+        appPhoto: $('appPhoto'), appDesc: $('appDesc'), appTech: $('appTech'), appFeatures: $('appFeatures'), saveAppBtn: $('saveAppBtn'),
+        resetFormBtn: $('resetFormBtn'), manageAppList: $('manageAppList'), restoreDefaultBtn: $('restoreDefaultBtn')
       };
 
-      function showErrorBanner(msg) {
-        if (!dom.errorBanner || !dom.errorText) return;
-        dom.errorText.textContent = msg || 'Terjadi kesalahan pada aplikasi.';
-        dom.errorBanner.classList.remove('hidden');
-      }
-
       let toastTimer = null;
-      function showToast(message, type = 'info') {
-        if (!dom.toast) return;
-        const palette = {
-          info: 'bg-slate-900 text-white',
-          success: 'bg-emerald-600 text-white',
-          error: 'bg-rose-600 text-white'
-        };
-        dom.toast.className = `fixed top-5 right-5 z-[90] max-w-sm rounded-xl px-4 py-3 text-sm font-medium shadow-lg ${palette[type] || palette.info}`;
-        dom.toast.textContent = message;
+      function showToast(msg, type = 'info') {
+        const colors = { info: 'bg-slate-900', success: 'bg-emerald-600', error: 'bg-rose-600' };
+        dom.toast.className = `fixed top-5 right-5 z-[90] max-w-sm rounded-xl px-4 py-3 text-sm font-medium text-white shadow-lg ${colors[type] || colors.info}`;
+        dom.toast.textContent = msg;
         dom.toast.classList.remove('hidden');
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => dom.toast.classList.add('hidden'), 2800);
       }
 
       function safeIcons() {
-        try {
-          if (window.lucide && typeof window.lucide.createIcons === 'function') {
-            window.lucide.createIcons();
-          }
-        } catch (err) {
-          console.warn('Lucide render skipped:', err);
-        }
+        try { window.lucide?.createIcons(); } catch (_) {}
       }
 
-      function escapeHtml(value) {
-        return String(value ?? '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#39;');
+      function escapeHtml(v) {
+        return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
       function sanitizeUrl(url) {
         const raw = String(url ?? '').trim();
         if (!raw || raw === '#') return '#';
         try {
-          const parsed = new URL(raw, window.location.origin);
-          if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-            return parsed.href;
-          }
-        } catch (_) {
-          return '#';
-        }
-        return '#';
+          const u = new URL(raw, window.location.origin);
+          return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '#';
+        } catch (_) { return '#'; }
       }
 
       function normalizeApp(item, idx = 0) {
-        const obj = item && typeof item === 'object' ? item : {};
-        const allowedStatus = ['Live', 'Beta', 'Development'];
-        const status = allowedStatus.includes(obj.status) ? obj.status : 'Live';
-        const shortDesc = String(obj.shortDescription ?? obj.description ?? '').trim();
+        const o = item && typeof item === 'object' ? item : {};
+        const shortDesc = String(o.shortDescription ?? '').trim();
         return {
-          id: String(obj.id || `app-${Date.now()}-${idx}`),
-          name: String(obj.name || `Aplikasi ${idx + 1}`).trim(),
-          category: String(obj.category || 'Pendidikan').trim(),
-          status,
-          url: sanitizeUrl(obj.url || '#'),
+          id: String(o.id || `app-${Date.now()}-${idx}`),
+          name: String(o.name || `Aplikasi ${idx + 1}`).trim(),
+          category: String(o.category || 'Pendidikan').trim(),
+          status: ['Live', 'Beta', 'Development'].includes(o.status) ? o.status : 'Live',
+          url: sanitizeUrl(o.url || '#'),
+          photo: sanitizeUrl(o.photo || '') === '#' ? '' : sanitizeUrl(o.photo || ''),
           shortDescription: shortDesc,
-          fullDescription: String(obj.fullDescription || shortDesc).trim(),
-          features: Array.isArray(obj.features) ? obj.features.map((f) => String(f).trim()).filter(Boolean) : [],
-          techStack: Array.isArray(obj.techStack) ? obj.techStack.map((t) => String(t).trim()).filter(Boolean) : ['HTML/JS'],
-          icon: String(obj.icon || 'app-window').trim() || 'app-window'
+          fullDescription: String(o.fullDescription || shortDesc).trim(),
+          features: Array.isArray(o.features) ? o.features.map(String) : [],
+          techStack: Array.isArray(o.techStack) ? o.techStack.map(String) : ['HTML/JS'],
+          icon: String(o.icon || 'app-window').trim() || 'app-window'
         };
       }
 
       function loadApps() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return APPS_DATA.map((a, i) => normalizeApp(a, i));
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed) || parsed.length === 0) {
-            return APPS_DATA.map((a, i) => normalizeApp(a, i));
-          }
-          return parsed.map((a, i) => normalizeApp(a, i));
-        } catch (_) {
-          return APPS_DATA.map((a, i) => normalizeApp(a, i));
-        }
+          const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          return Array.isArray(parsed) && parsed.length ? parsed.map(normalizeApp) : APPS_DATA.map(normalizeApp);
+        } catch (_) { return APPS_DATA.map(normalizeApp); }
       }
 
       function saveApps() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state.apps));
-        } catch (err) {
-          console.warn('Gagal menyimpan ke localStorage:', err);
-        }
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.apps)); } catch (_) {}
       }
 
       function loadPins() {
         try {
-          const raw = localStorage.getItem(PINS_KEY);
-          if (!raw) return [];
-          const parsed = JSON.parse(raw);
+          const parsed = JSON.parse(localStorage.getItem(PINS_KEY) || '[]');
           return Array.isArray(parsed) ? parsed.map(String) : [];
-        } catch (_) {
-          return [];
-        }
+        } catch (_) { return []; }
       }
 
       function savePins() {
+        try { localStorage.setItem(PINS_KEY, JSON.stringify(state.pinnedIds)); } catch (_) {}
+      }
+
+      function isGasConfigured() {
+        return Boolean(
+          GAS_CONFIG.endpoint &&
+          !GAS_CONFIG.endpoint.includes('GANTI_DENGAN_ID_DEPLOYMENT') &&
+          /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/i.test(GAS_CONFIG.endpoint.trim())
+        );
+      }
+
+      async function fetchAppsFromGas(silent = true) {
+        if (!isGasConfigured()) return;
         try {
-          localStorage.setItem(PINS_KEY, JSON.stringify(state.pinnedIds));
-        } catch (_) {}
+          const res = await fetch(`${GAS_CONFIG.endpoint.trim()}?t=${Date.now()}`, { cache: 'no-store' });
+          const data = await res.json();
+          if (!data?.ok || !Array.isArray(data.apps)) return;
+          const normalized = data.apps.map(normalizeApp);
+          const sig = JSON.stringify(normalized);
+          if (sig !== state.lastGasSignature) {
+            state.lastGasSignature = sig;
+            state.apps = normalized;
+            saveApps();
+            renderCategoryPills();
+            renderApps();
+            if (!dom.manageModal.classList.contains('hidden')) renderManageList();
+            if (!silent) showToast('Katalog tersinkronisasi dari Sheets.', 'info');
+          }
+        } catch (err) { console.warn('GAS fetch skipped:', err); }
       }
 
-      function togglePin(appId) {
-        const id = String(appId || '');
-        if (!id) return;
-        if (state.pinnedIds.includes(id)) {
-          state.pinnedIds = state.pinnedIds.filter((item) => item !== id);
-          showToast('Pin aplikasi dilepas.', 'info');
-        } else {
-          state.pinnedIds.unshift(id);
-          showToast('Aplikasi di-pin ke atas.', 'success');
-        }
-        savePins();
-        renderApps();
-      }
-
-      function initTheme() {
-        let saved = null;
-        try { saved = localStorage.getItem(THEME_KEY); } catch (_) {}
-        if (saved === 'dark' || saved === 'light') {
-          applyTheme(saved);
-        } else {
-          const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          applyTheme(prefersDark ? 'dark' : 'light');
-        }
-      }
-
-      function applyTheme(mode) {
-        const isDark = mode === 'dark';
-        document.documentElement.classList.toggle('dark', isDark);
-        if (dom.themeIcon) {
-          dom.themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
-        }
-        if (dom.themeLabel) {
-          dom.themeLabel.textContent = isDark ? 'Mode Siang' : 'Mode Malam';
-        }
-        if (dom.devThemeMode) {
-          dom.devThemeMode.value = isDark ? 'dark' : 'light';
-        }
-        try {
-          localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
-        } catch (_) {}
-        safeIcons();
-      }
-
-      function applyAccent(accent) {
-        const allowed = ['blue', 'emerald', 'indigo', 'amber', 'rose', 'cyan'];
-        const chosen = allowed.includes(accent) ? accent : 'blue';
-        if (chosen === 'blue') {
-          document.documentElement.removeAttribute('data-accent');
-        } else {
-          document.documentElement.setAttribute('data-accent', chosen);
-        }
-        if (dom.devAccentColor) {
-          dom.devAccentColor.value = chosen;
-        }
-        try {
-          localStorage.setItem(ACCENT_KEY, chosen);
-        } catch (_) {}
-      }
-
-      function initAccent() {
-        let saved = 'blue';
-        try { saved = localStorage.getItem(ACCENT_KEY) || 'blue'; } catch (_) {}
-        applyAccent(saved);
-      }
-
-      function setDevMode(enabled, silent = false) {
-        state.isDev = Boolean(enabled);
-        try {
-          if (state.isDev) sessionStorage.setItem(DEV_SESSION_KEY, '1');
-          else sessionStorage.removeItem(DEV_SESSION_KEY);
-        } catch (_) {}
-
-        if (dom.modeBadge) {
-          dom.modeBadge.textContent = state.isDev ? 'Ruang Rancang' : 'Mode Pengunjung';
-          dom.modeBadge.className = state.isDev
-            ? 'hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300'
-            : 'hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-100 text-blue-700 dark:bg-blue-900/50 dark:text-blue-300';
-        }
-        if (dom.openManageBtn) dom.openManageBtn.classList.toggle('hidden', !state.isDev);
-        if (dom.openManageBtn) dom.openManageBtn.classList.toggle('inline-flex', state.isDev);
-        if (dom.headerDevLabel) dom.headerDevLabel.textContent = state.isDev ? 'Keluar Dev' : 'Dev';
-        if (dom.footerDevBtn) dom.footerDevBtn.textContent = state.isDev ? 'Keluar Mode Pengembang' : 'Mode Pengembang';
-        if (!silent) showToast(state.isDev ? 'Mode Pengembang aktif.' : 'Kembali ke Mode Pengunjung.', 'info');
-      }
-
-      function openModal(modalEl, focusEl) {
-        if (!modalEl) return;
-        state.lastFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-        modalEl.classList.remove('hidden');
-        safeIcons();
-        requestAnimationFrame(() => {
-          if (focusEl && typeof focusEl.focus === 'function') focusEl.focus();
+      async function postAppToGas(payload) {
+        if (!isGasConfigured()) return false;
+        const res = await fetch(GAS_CONFIG.endpoint.trim(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ ...payload, token: GAS_CONFIG.token })
         });
+        const data = await res.json();
+        if (!data?.ok) throw new Error(data?.error || 'GAS error');
+        return true;
       }
 
-      function closeModal(modalEl) {
-        if (!modalEl) return;
-        modalEl.classList.add('hidden');
-        const target = state.lastFocused;
-        state.lastFocused = null;
-        if (target && document.contains(target) && typeof target.focus === 'function') {
-          requestAnimationFrame(() => target.focus());
-        }
+      async function syncAppToCloud(app) {
+        try {
+          const ok = await postAppToGas({ action: 'upsert', app });
+          if (ok) state.lastGasSignature = JSON.stringify(state.apps);
+        } catch (_) { showToast('Tersimpan lokal; gagal sync Sheets.', 'error'); }
       }
 
-      function getStatusStyle(status) {
-        if (status === 'Live') return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300';
-        if (status === 'Beta') return 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300';
-        return 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+      async function deleteAppFromCloud(id) {
+        try {
+          const ok = await postAppToGas({ action: 'delete', id: String(id) });
+          if (ok) state.lastGasSignature = JSON.stringify(state.apps);
+        } catch (_) { showToast('Dihapus lokal; gagal sync Sheets.', 'error'); }
+      }
+
+      function startGasPolling() {
+        if (!isGasConfigured()) return;
+        fetchAppsFromGas(true);
+        clearInterval(state.gasSyncTimer);
+        state.gasSyncTimer = setInterval(() => fetchAppsFromGas(true), GAS_CONFIG.pollIntervalMs);
       }
 
       function renderCategoryPills() {
-        if (!dom.categoryPills) return;
-        const dynamicCats = state.apps.map((a) => a.category).filter(Boolean);
-        const categories = Array.from(new Set([...BASE_CATEGORIES, ...dynamicCats]));
-        if (!categories.includes(state.category)) state.category = 'Semua';
-
-        dom.categoryPills.innerHTML = categories.map((cat) => {
-          const active = state.category === cat;
-          return `
-            <button type="button" data-category="${escapeHtml(cat)}"
-              class="cat-pill px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold transition ${
-                active
-                  ? 'bg-blue-600 text-white shadow-sm'
-                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-400'
-              }">
-              ${escapeHtml(cat)}
-            </button>
-          `;
-        }).join('');
-
+        const cats = Array.from(new Set([...BASE_CATEGORIES, ...state.apps.map((a) => a.category)]));
+        dom.categoryPills.innerHTML = cats.map((cat) => `
+          <button type="button" data-cat="${escapeHtml(cat)}" class="cat-pill px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold ${state.category === cat ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700'}">${escapeHtml(cat)}</button>
+        `).join('');
         dom.categoryPills.querySelectorAll('.cat-pill').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            state.category = btn.getAttribute('data-category') || 'Semua';
-            renderCategoryPills();
-            renderApps();
-          });
+          btn.addEventListener('click', () => { state.category = btn.dataset.cat; renderCategoryPills(); renderApps(); });
         });
       }
 
       function renderApps() {
-        if (!dom.appsGrid || !dom.emptyState) return;
         const q = state.search.trim().toLowerCase();
-
-        const filtered = state.apps.filter((app) => {
-          const matchCat = state.category === 'Semua' || app.category === state.category;
-          const matchStatus = state.status === 'Semua' || app.status === state.status;
-          const haystack = [app.name, app.category, app.shortDescription, ...(app.techStack || [])].join(' ').toLowerCase();
-          const matchSearch = !q || haystack.includes(q);
-          return matchCat && matchStatus && matchSearch;
+        const filtered = state.apps.filter((a) => {
+          const okCat = state.category === 'Semua' || a.category === state.category;
+          const okStatus = state.status === 'Semua' || a.status === state.status;
+          const okQ = !q || [a.name, a.category, a.shortDescription].join(' ').toLowerCase().includes(q);
+          return okCat && okStatus && okQ;
         });
 
-        const statusRank = { Live: 0, Beta: 1, Development: 2 };
-        filtered.sort((a, b) => {
-          const aPinned = state.pinnedIds.includes(a.id) ? 0 : 1;
-          const bPinned = state.pinnedIds.includes(b.id) ? 0 : 1;
-          if (state.sort === 'default' && aPinned !== bPinned) return aPinned - bPinned;
-          if (state.sort === 'live') {
-            const rankDiff = (statusRank[a.status] ?? 9) - (statusRank[b.status] ?? 9);
-            if (rankDiff !== 0) return rankDiff;
-          }
-          if (state.sort === 'az') return a.name.localeCompare(b.name, 'id');
-          return 0;
-        });
+        dom.appCountLabel.textContent = `${filtered.length} dari ${state.apps.length} aplikasi`;
+        $('liveAppsBadge').textContent = `${state.apps.filter((a) => a.status === 'Live').length} Live`;
 
-        if (dom.appCountLabel) {
-          dom.appCountLabel.textContent = `${filtered.length} dari ${state.apps.length} aplikasi`;
-        }
-        const liveAppsBadge = $('liveAppsBadge');
-        if (liveAppsBadge) {
-          const liveCount = state.apps.filter((a) => a.status === 'Live').length;
-          liveAppsBadge.textContent = `${liveCount} Live`;
-        }
-
-        if (filtered.length === 0) {
+        if (!filtered.length) {
           dom.appsGrid.innerHTML = '';
           dom.emptyState.classList.remove('hidden');
-          safeIcons();
           return;
         }
-
         dom.emptyState.classList.add('hidden');
         dom.appsGrid.innerHTML = filtered.map((app) => {
-          const safeHref = sanitizeUrl(app.url);
-          const isDisabled = safeHref === '#';
-          const isPinned = state.pinnedIds.includes(app.id);
+          const disabled = app.url === '#';
           return `
-            <article class="app-card rounded-2xl bg-white/95 dark:bg-slate-900/95 border ${isPinned ? 'border-amber-300/90 dark:border-amber-600/70' : 'border-slate-200/90 dark:border-slate-800'} p-6 shadow-sm hover:shadow-lg hover:border-blue-300 dark:hover:border-blue-700 flex flex-col justify-between gap-4">
+            <article class="rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between gap-4 shadow-sm">
               <div class="space-y-3">
-                <div class="flex items-start justify-between gap-3">
-                  <div class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-sky-400 flex items-center justify-center shrink-0">
-                    <i data-lucide="${escapeHtml(app.icon || 'app-window')}" class="w-5 h-5"></i>
-                  </div>
-                  <div class="flex items-center gap-1.5 flex-wrap justify-end">
-                    <button type="button" data-pin-id="${escapeHtml(app.id)}" title="${isPinned ? 'Lepas pin' : 'Pin aplikasi'}"
-                      class="pin-btn p-1.5 rounded-lg border transition ${
-                        isPinned
-                          ? 'bg-amber-50 dark:bg-amber-950/60 border-amber-300 dark:border-amber-700 text-amber-600 dark:text-amber-300'
-                          : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-400 hover:text-amber-500'
-                      }">
-                      <i data-lucide="pin" class="w-3.5 h-3.5"></i>
-                    </button>
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-                      ${escapeHtml(app.category)}
-                    </span>
-                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${getStatusStyle(app.status)}">
-                      ${escapeHtml(app.status)}
-                    </span>
-                  </div>
+                ${app.photo ? `<img src="${escapeHtml(app.photo)}" alt="${escapeHtml(app.name)}" class="w-full h-36 object-cover rounded-xl" />` : ''}
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-display font-bold text-base">${escapeHtml(app.name)}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700">${escapeHtml(app.status)}</span>
                 </div>
-
-                <div>
-                  <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white">${escapeHtml(app.name)}</h2>
-                  <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 line-clamp-3 leading-relaxed">${escapeHtml(app.shortDescription)}</p>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5">
-                  ${(app.techStack || []).slice(0, 3).map((t) => `
-                    <span class="px-2 py-0.5 rounded-md text-[11px] font-medium bg-blue-50/80 dark:bg-slate-800 text-blue-700 dark:text-sky-300 border border-blue-100 dark:border-slate-700">
-                      ${escapeHtml(t)}
-                    </span>
-                  `).join('')}
-                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-300">${escapeHtml(app.shortDescription)}</p>
               </div>
-
-              <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2">
-                <a href="${escapeHtml(safeHref)}"
-                   ${isDisabled ? 'aria-disabled="true" tabindex="-1"' : 'target="_blank" rel="noopener noreferrer"'}
-                   class="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
-                     isDisabled
-                       ? 'bg-slate-100 dark:bg-slate-800 text-slate-400 pointer-events-none'
-                       : 'bg-blue-600 hover:bg-blue-700 text-white shadow-xs'
-                   }">
-                  <span>${isDisabled ? 'Sedang disempurnakan sebelum dibuka untuk umum.' : 'Buka Aplikasi'}</span>
-                  ${isDisabled ? '' : '<i data-lucide="arrow-up-right" class="w-4 h-4"></i>'}
-                </a>
-                <button type="button" data-info-id="${escapeHtml(app.id)}" class="info-btn inline-flex items-center justify-center gap-1 px-3.5 py-2.5 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
-                  <i data-lucide="info" class="w-4 h-4"></i>
-                  <span>Info</span>
-                </button>
+              <div class="flex gap-2">
+                <a href="${escapeHtml(app.url)}" ${disabled ? 'class="flex-1 text-center px-3 py-2 rounded-xl text-sm bg-slate-100 text-slate-400 pointer-events-none"' : 'target="_blank" rel="noopener noreferrer" class="flex-1 text-center px-3 py-2 rounded-xl text-sm font-semibold bg-blue-600 text-white"'}>Buka</a>
+                <button type="button" data-info="${escapeHtml(app.id)}" class="info-btn px-3 py-2 rounded-xl text-sm font-semibold border border-slate-200 dark:border-slate-700">Info</button>
               </div>
             </article>
           `;
         }).join('');
 
-        dom.appsGrid.querySelectorAll('.pin-btn').forEach((btn) => {
-          btn.addEventListener('click', () => togglePin(btn.getAttribute('data-pin-id')));
-        });
-
         dom.appsGrid.querySelectorAll('.info-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-info-id');
-            const app = state.apps.find((item) => item.id === id);
+            const app = state.apps.find((a) => a.id === btn.dataset.info);
             if (!app) return;
-            openDetailModal(app, btn);
+            dom.detailTitle.textContent = app.name;
+            dom.detailMeta.textContent = `${app.category} · ${app.status}`;
+            dom.detailDesc.textContent = app.fullDescription;
+            dom.detailFeatures.innerHTML = app.features.map((f) => `<li>${escapeHtml(f)}</li>`).join('');
+            dom.detailTech.innerHTML = app.techStack.map((t) => `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-xs">${escapeHtml(t)}</span>`).join('');
+            dom.detailOpenLink.href = app.url;
+            if (app.photo) { dom.detailPhoto.src = app.photo; dom.detailPhoto.classList.remove('hidden'); }
+            else { dom.detailPhoto.classList.add('hidden'); }
+            dom.detailModal.classList.remove('hidden');
           });
         });
-
         safeIcons();
       }
 
-      function openDetailModal(app, triggerEl) {
-        state.lastFocused = triggerEl || document.activeElement;
-        if (dom.detailTitle) dom.detailTitle.textContent = app.name;
-        if (dom.detailMeta) dom.detailMeta.textContent = `${app.category} · ${app.status}`;
-        if (dom.detailDesc) dom.detailDesc.textContent = app.fullDescription || app.shortDescription;
-        if (dom.detailFeatures) {
-          const feats = app.features && app.features.length ? app.features : ['Siap digunakan melalui browser'];
-          dom.detailFeatures.innerHTML = feats.map((f) => `<li>${escapeHtml(f)}</li>`).join('');
-        }
-        if (dom.detailTech) {
-          dom.detailTech.innerHTML = (app.techStack || []).map((t) => `<span class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-50 dark:bg-slate-800 text-blue-700 dark:text-sky-300">${escapeHtml(t)}</span>`).join('');
-        }
-        if (dom.detailOpenLink) {
-          const safeHref = sanitizeUrl(app.url);
-          dom.detailOpenLink.href = safeHref;
-          const disabled = safeHref === '#';
-          dom.detailOpenLink.classList.toggle('pointer-events-none', disabled);
-          dom.detailOpenLink.classList.toggle('opacity-50', disabled);
-          if (dom.detailCopyLinkBtn) {
-            dom.detailCopyLinkBtn.disabled = disabled;
-            dom.detailCopyLinkBtn.classList.toggle('opacity-50', disabled);
-            dom.detailCopyLinkBtn.dataset.url = disabled ? '' : safeHref;
-          }
-        }
-        openModal(dom.detailModal, dom.closeDetailFooterBtn);
-      }
-
-      function resetForm() {
-        if (dom.editAppId) dom.editAppId.value = '';
-        if (dom.appForm) dom.appForm.reset();
-        if (dom.appIcon) dom.appIcon.value = 'app-window';
-        if (dom.saveAppBtn) dom.saveAppBtn.textContent = 'Simpan Aplikasi';
+      function setDevMode(on) {
+        state.isDev = on;
+        sessionStorage.setItem(DEV_SESSION_KEY, on ? '1' : '0');
+        dom.openManageBtn.classList.toggle('hidden', !on);
+        dom.openManageBtn.classList.toggle('inline-flex', on);
+        dom.headerDevLabel.textContent = on ? 'Keluar Dev' : 'Dev';
+        dom.modeBadge.textContent = on ? 'Ruang Rancang' : 'Mode Pengunjung';
       }
 
       function renderManageList() {
-        if (!dom.manageAppList) return;
         dom.manageAppList.innerHTML = state.apps.map((app) => `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700">
-            <div class="min-w-0">
-              <p class="text-sm font-semibold truncate">${escapeHtml(app.name)}</p>
-              <p class="text-[11px] text-slate-500 dark:text-slate-400 truncate">${escapeHtml(app.category)} · ${escapeHtml(app.status)}</p>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button type="button" data-edit-id="${escapeHtml(app.id)}" class="edit-app-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-sky-300">Edit</button>
-              <button type="button" data-del-id="${escapeHtml(app.id)}" class="del-app-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300">Hapus</button>
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800">
+            <span class="font-semibold truncate">${escapeHtml(app.name)}</span>
+            <div class="flex gap-1.5">
+              <button type="button" data-edit="${escapeHtml(app.id)}" class="edit-btn px-2.5 py-1 rounded-lg text-xs bg-blue-100 text-blue-700">Edit</button>
+              <button type="button" data-del="${escapeHtml(app.id)}" class="del-btn px-2.5 py-1 rounded-lg text-xs bg-rose-100 text-rose-700">Hapus</button>
             </div>
           </div>
         `).join('');
 
-        dom.manageAppList.querySelectorAll('.edit-app-btn').forEach((btn) => {
+        dom.manageAppList.querySelectorAll('.edit-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
-            const app = state.apps.find((a) => a.id === btn.getAttribute('data-edit-id'));
-            if (!app) return;
-            dom.editAppId.value = app.id;
-            dom.appName.value = app.name;
-            dom.appCategory.value = app.category;
-            dom.appStatus.value = app.status;
-            dom.appUrl.value = app.url;
-            dom.appDesc.value = app.shortDescription;
-            dom.appTech.value = (app.techStack || []).join(', ');
-            dom.appIcon.value = app.icon || 'app-window';
-            dom.appFeatures.value = (app.features || []).join('\n');
-            dom.saveAppBtn.textContent = 'Update Aplikasi';
+            const a = state.apps.find((x) => x.id === btn.dataset.edit);
+            if (!a) return;
+            dom.editAppId.value = a.id; dom.appName.value = a.name; dom.appCategory.value = a.category;
+            dom.appStatus.value = a.status; dom.appUrl.value = a.url; dom.appIcon.value = a.icon;
+            dom.appPhoto.value = a.photo; dom.appDesc.value = a.shortDescription;
+            dom.appTech.value = a.techStack.join(', '); dom.appFeatures.value = a.features.join('\n');
           });
         });
 
-        dom.manageAppList.querySelectorAll('.del-app-btn').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = btn.getAttribute('data-del-id');
-            state.apps = state.apps.filter((a) => a.id !== id);
-            saveApps();
-            renderCategoryPills();
-            renderApps();
-            renderManageList();
+        dom.manageAppList.querySelectorAll('.del-btn').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.del;
+            state.apps = state.apps.filter((x) => x.id !== id);
+            saveApps(); renderCategoryPills(); renderApps(); renderManageList();
             showToast('Aplikasi dihapus.', 'info');
+            await deleteAppFromCloud(id);
           });
         });
-      }
-
-      async function copyText(text) {
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-            return true;
-          }
-        } catch (_) {}
-
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          const ok = document.execCommand('copy');
-          document.body.removeChild(ta);
-          return ok;
-        } catch (_) {
-          return false;
-        }
-      }
-
-      function toggleDevAccess() {
-        if (state.isDev) {
-          setDevMode(false);
-          return;
-        }
-        if (dom.devPinInput) dom.devPinInput.value = '';
-        openModal(dom.devModal, dom.devPinInput);
-      }
-
-      const FALLBACK_PRAYERS = [
-        ['Subuh', '04:32'],
-        ['Terbit', '05:48'],
-        ['Dzuhur', '11:56'],
-        ['Ashar', '15:21'],
-        ['Maghrib', '18:10'],
-        ['Isya', '19:24']
-      ];
-
-      let latestPrayerRows = FALLBACK_PRAYERS;
-      let countdownTimer = null;
-
-      function updateNextPrayerCountdown(rows) {
-        if (!dom.nextPrayerCountdown) return;
-        const prayerOnly = (rows || FALLBACK_PRAYERS).filter(([name]) => name !== 'Terbit');
-        const now = new Date();
-        const nowMinutes = now.getHours() * 60 + now.getMinutes();
-
-        let nextName = 'Subuh';
-        let nextDiff = 0;
-        for (const [name, timeStr] of prayerOnly) {
-          const match = String(timeStr || '').match(/(\d{1,2}):(\d{2})/);
-          if (!match) continue;
-          const totalMin = Number(match[1]) * 60 + Number(match[2]);
-          if (totalMin > nowMinutes) {
-            nextName = name;
-            nextDiff = totalMin - nowMinutes;
-            break;
-          }
-        }
-        if (nextDiff === 0) {
-          const fajrMatch = String(prayerOnly[0]?.[1] || '04:32').match(/(\d{1,2}):(\d{2})/);
-          const fajrMin = fajrMatch ? Number(fajrMatch[1]) * 60 + Number(fajrMatch[2]) : 272;
-          nextDiff = (24 * 60 - nowMinutes) + fajrMin;
-        }
-        const hours = Math.floor(nextDiff / 60);
-        const mins = nextDiff % 60;
-        dom.nextPrayerCountdown.textContent = `Menuju ${nextName}: ${hours} jam ${mins} menit lagi`;
-      }
-
-      function renderPrayerTimes(timings, hijriText, locText) {
-        if (dom.islamicLocationText && locText) dom.islamicLocationText.textContent = locText;
-        if (dom.hijriDateText) dom.hijriDateText.textContent = hijriText || 'Kalender Hijriah';
-        if (!dom.prayerTimesGrid) return;
-
-        const rows = timings ? [
-          ['Subuh', timings.Fajr],
-          ['Terbit', timings.Sunrise],
-          ['Dzuhur', timings.Dhuhr],
-          ['Ashar', timings.Asr],
-          ['Maghrib', timings.Maghrib],
-          ['Isya', timings.Isha]
-        ] : FALLBACK_PRAYERS;
-
-        latestPrayerRows = rows;
-        updateNextPrayerCountdown(latestPrayerRows);
-        clearInterval(countdownTimer);
-        countdownTimer = setInterval(() => updateNextPrayerCountdown(latestPrayerRows), 30000);
-
-        dom.prayerTimesGrid.innerHTML = rows.map(([label, time]) => `
-          <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/60 text-center">
-            <p class="text-xs font-semibold text-emerald-700 dark:text-emerald-300">${escapeHtml(label)}</p>
-            <p class="tabular-nums text-lg font-extrabold text-slate-900 dark:text-white mt-0.5">${escapeHtml(String(time || '--:--').slice(0, 5))} WIB</p>
-          </div>
-        `).join('');
-      }
-
-      async function loadPrayerTimes(coords) {
-        renderPrayerTimes(null, 'Memuat jadwal sholat...', coords ? 'Lokasi GPS Anda' : 'Subang, Jawa Barat · WIB');
-        try {
-          const endpoint = coords
-            ? `https://api.aladhan.com/v1/timings?latitude=${encodeURIComponent(coords.latitude)}&longitude=${encodeURIComponent(coords.longitude)}&method=20`
-            : 'https://api.aladhan.com/v1/timingsByCity?city=Subang&country=Indonesia&method=20';
-          const res = await fetch(endpoint);
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const json = await res.json();
-          const timings = json?.data?.timings;
-          const hijri = json?.data?.date?.hijri;
-          const hijriStr = hijri ? `${hijri.day} ${hijri.month?.en || ''} ${hijri.year} H` : 'Kalender Hijriah';
-          renderPrayerTimes(timings, hijriStr, coords ? 'Lokasi GPS Anda · WIB' : 'Subang, Jawa Barat · WIB');
-        } catch (_) {
-          renderPrayerTimes(null, 'Mode offline (perkiraan WIB)', coords ? 'Lokasi GPS Anda · WIB' : 'Subang, Jawa Barat · WIB');
-        }
-      }
-
-      function setIslamicTab(tabName) {
-        const map = {
-          prayer: $('islamicPanelPrayer'),
-          dzikir: $('islamicPanelDzikir'),
-          doa: $('islamicPanelDoa'),
-          zakat: $('islamicPanelZakat')
-        };
-        Object.entries(map).forEach(([key, panel]) => {
-          panel?.classList.toggle('hidden', key !== tabName);
-        });
-        document.querySelectorAll('.islamic-tab').forEach((btn) => {
-          const active = btn.getAttribute('data-islamic-tab') === tabName;
-          btn.className = active
-            ? 'islamic-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-600 text-white'
-            : 'islamic-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200';
-        });
-      }
-
-      function calculateZakat() {
-        if (!dom.zakatWealthInput || !dom.zakatResultText || !dom.zakatStatusText) return;
-        const amount = Math.max(0, Number(dom.zakatWealthInput.value || 0));
-        const nishab = 85000000;
-        const formatIdr = (n) => new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 }).format(n);
-
-        if (amount <= 0) {
-          dom.zakatStatusText.textContent = 'Masukkan nominal untuk menghitung.';
-          dom.zakatResultText.textContent = 'Rp 0';
-          return;
-        }
-        if (amount < nishab) {
-          dom.zakatStatusText.textContent = 'Belum mencapai nishab (opsional/shadaqah).';
-          dom.zakatResultText.textContent = 'Rp 0';
-          return;
-        }
-        const zakat = Math.round(amount * 0.025);
-        dom.zakatStatusText.textContent = 'Sudah mencapai nishab (wajib 2,5%).';
-        dom.zakatResultText.textContent = formatIdr(zakat);
       }
 
       function bindEvents() {
-        dom.dismissErrorBtn?.addEventListener('click', () => dom.errorBanner?.classList.add('hidden'));
-
-        dom.islamicMenuBtn?.addEventListener('click', () => {
-          setIslamicTab('prayer');
-          openModal(dom.islamicModal, dom.closeIslamicBtn);
-          if (dom.prayerTimesGrid && !dom.prayerTimesGrid.innerHTML.trim()) {
-            loadPrayerTimes(null);
-          }
+        dom.themeToggleBtn.addEventListener('click', () => {
+          const dark = document.documentElement.classList.toggle('dark');
+          localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
         });
-        dom.closeIslamicBtn?.addEventListener('click', () => closeModal(dom.islamicModal));
-        dom.islamicModal?.addEventListener('click', (e) => { if (e.target === dom.islamicModal) closeModal(dom.islamicModal); });
-        document.querySelectorAll('.islamic-tab').forEach((btn) => {
-          btn.addEventListener('click', () => setIslamicTab(btn.getAttribute('data-islamic-tab') || 'prayer'));
-        });
-        dom.zakatWealthInput?.addEventListener('input', calculateZakat);
-        dom.refreshPrayerBtn?.addEventListener('click', () => {
-          if (!navigator.geolocation) {
-            showToast('Geolokasi tidak didukung browser ini.', 'error');
-            return;
-          }
-          navigator.geolocation.getCurrentPosition(
-            (pos) => loadPrayerTimes(pos.coords),
-            () => showToast('Izin lokasi ditolak, tetap pakai WIB default.', 'info')
-          );
-        });
-
-        dom.headerDevBtn?.addEventListener('click', toggleDevAccess);
-        dom.footerDevBtn?.addEventListener('click', toggleDevAccess);
-
-        dom.themeToggleBtn?.addEventListener('click', () => {
-          const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
-          applyTheme(next);
-        });
-
-        dom.devThemeMode?.addEventListener('change', () => {
-          applyTheme(dom.devThemeMode.value === 'dark' ? 'dark' : 'light');
-          showToast('Mode tampilan diperbarui.', 'info');
-        });
-
-        dom.devAccentColor?.addEventListener('change', () => {
-          applyAccent(dom.devAccentColor.value);
-          showToast('Aksen warna portal diperbarui.', 'info');
-        });
-
-        dom.openManageBtn?.addEventListener('click', () => {
-          if (!state.isDev) return toggleDevAccess();
-          resetForm();
-          renderManageList();
-          openModal(dom.manageModal, dom.appName);
-        });
-
-        dom.closeDevBtn?.addEventListener('click', () => closeModal(dom.devModal));
-        dom.cancelDevBtn?.addEventListener('click', () => closeModal(dom.devModal));
-        dom.devModal?.addEventListener('click', (e) => { if (e.target === dom.devModal) closeModal(dom.devModal); });
-
-        dom.devPinForm?.addEventListener('submit', (e) => {
+        const toggleDev = () => {
+          if (state.isDev) return setDevMode(false);
+          dom.devPinInput.value = '';
+          dom.devModal.classList.remove('hidden');
+        };
+        dom.headerDevBtn.addEventListener('click', toggleDev);
+        dom.footerDevBtn.addEventListener('click', toggleDev);
+        dom.closeDevBtn.addEventListener('click', () => dom.devModal.classList.add('hidden'));
+        dom.cancelDevBtn.addEventListener('click', () => dom.devModal.classList.add('hidden'));
+        dom.devPinForm.addEventListener('submit', (e) => {
           e.preventDefault();
-          const pin = (dom.devPinInput?.value || '').trim();
-          if (pin === DEV_PIN) {
-            closeModal(dom.devModal);
+          if (dom.devPinInput.value.trim() === DEV_PIN) {
+            dom.devModal.classList.add('hidden');
             setDevMode(true);
-            resetForm();
             renderManageList();
-            openModal(dom.manageModal, dom.appName);
-          } else {
-            showToast('PIN pengembang salah.', 'error');
-          }
+            dom.manageModal.classList.remove('hidden');
+          } else showToast('PIN salah.', 'error');
         });
+        dom.openManageBtn.addEventListener('click', () => { renderManageList(); dom.manageModal.classList.remove('hidden'); });
+        dom.closeManageBtn.addEventListener('click', () => dom.manageModal.classList.add('hidden'));
+        dom.closeDetailBtn.addEventListener('click', () => dom.detailModal.classList.add('hidden'));
+        dom.closeDetailFooterBtn.addEventListener('click', () => dom.detailModal.classList.add('hidden'));
+        dom.searchInput.addEventListener('input', () => { state.search = dom.searchInput.value; renderApps(); });
+        dom.statusFilter.addEventListener('change', () => { state.status = dom.statusFilter.value; renderApps(); });
+        dom.resetFiltersBtn.addEventListener('click', () => { state.search = ''; state.category = 'Semua'; state.status = 'Semua'; renderCategoryPills(); renderApps(); });
+        dom.resetFormBtn.addEventListener('click', () => { dom.editAppId.value = ''; dom.appForm.reset(); });
+        dom.restoreDefaultBtn.addEventListener('click', () => { state.apps = APPS_DATA.map(normalizeApp); saveApps(); renderCategoryPills(); renderApps(); renderManageList(); });
 
-        dom.closeDetailBtn?.addEventListener('click', () => closeModal(dom.detailModal));
-        dom.closeDetailFooterBtn?.addEventListener('click', () => closeModal(dom.detailModal));
-        dom.detailCopyLinkBtn?.addEventListener('click', async () => {
-          const url = dom.detailCopyLinkBtn.dataset.url || '';
-          if (!url || sanitizeUrl(url) === '#') {
-            showToast('Link aplikasi belum tersedia.', 'info');
-            return;
-          }
-          const ok = await copyText(url);
-          showToast(ok ? 'Tautan aplikasi disalin.' : 'Gagal menyalin tautan.', ok ? 'success' : 'error');
-        });
-        dom.detailModal?.addEventListener('click', (e) => { if (e.target === dom.detailModal) closeModal(dom.detailModal); });
-
-        dom.closeManageBtn?.addEventListener('click', () => closeModal(dom.manageModal));
-        dom.manageModal?.addEventListener('click', (e) => { if (e.target === dom.manageModal) closeModal(dom.manageModal); });
-
-        dom.searchInput?.addEventListener('input', () => {
-          state.search = dom.searchInput.value || '';
-          dom.clearSearchBtn?.classList.toggle('hidden', !state.search);
-          renderApps();
-        });
-
-        dom.clearSearchBtn?.addEventListener('click', () => {
-          if (dom.searchInput) dom.searchInput.value = '';
-          state.search = '';
-          dom.clearSearchBtn.classList.add('hidden');
-          renderApps();
-        });
-
-        dom.statusFilter?.addEventListener('change', () => {
-          state.status = dom.statusFilter.value || 'Semua';
-          renderApps();
-        });
-
-        dom.sortFilter?.addEventListener('change', () => {
-          state.sort = dom.sortFilter.value || 'default';
-          renderApps();
-        });
-
-        dom.resetFiltersBtn?.addEventListener('click', () => {
-          state.search = '';
-          state.category = 'Semua';
-          state.status = 'Semua';
-          state.sort = 'default';
-          if (dom.searchInput) dom.searchInput.value = '';
-          if (dom.statusFilter) dom.statusFilter.value = 'Semua';
-          if (dom.sortFilter) dom.sortFilter.value = 'default';
-          dom.clearSearchBtn?.classList.add('hidden');
-          renderCategoryPills();
-          renderApps();
-        });
-
-        dom.appForm?.addEventListener('submit', (e) => {
+        dom.appForm.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const editId = (dom.editAppId?.value || '').trim();
-          const name = (dom.appName?.value || '').trim();
-          const category = (dom.appCategory?.value || 'Pendidikan').trim();
-          const status = dom.appStatus?.value || 'Live';
-          const url = sanitizeUrl(dom.appUrl?.value || '#');
-          const shortDescription = (dom.appDesc?.value || '').trim();
-          const techStack = (dom.appTech?.value || '').split(',').map((t) => t.trim()).filter(Boolean);
-          const features = (dom.appFeatures?.value || '').split('\n').map((f) => f.trim()).filter(Boolean);
-          const icon = (dom.appIcon?.value || 'app-window').trim() || 'app-window';
-
-          if (!name || !shortDescription) {
-            showToast('Nama dan deskripsi wajib diisi.', 'error');
-            return;
-          }
-
-          if (editId) {
-            state.apps = state.apps.map((a) => a.id === editId ? normalizeApp({ ...a, name, category, status, url, shortDescription, fullDescription: shortDescription, techStack, features, icon }, 0) : a);
-            showToast('Aplikasi diperbarui.', 'success');
-          } else {
-            const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') || 'app';
-            state.apps.push(normalizeApp({ id: `${slug}-${Date.now().toString(36)}`, name, category, status, url, shortDescription, fullDescription: shortDescription, techStack, features, icon }));
-            showToast('Aplikasi ditambahkan.', 'success');
-          }
-
-          saveApps();
-          resetForm();
-          renderCategoryPills();
-          renderApps();
-          renderManageList();
-        });
-
-        dom.resetFormBtn?.addEventListener('click', resetForm);
-
-        dom.restoreDefaultBtn?.addEventListener('click', () => {
-          state.apps = APPS_DATA.map((a, i) => normalizeApp(a, i));
-          saveApps();
-          resetForm();
-          renderCategoryPills();
-          renderApps();
-          renderManageList();
-          showToast('Data dikembalikan ke bawaan.', 'info');
-        });
-
-        dom.exportJsonBtn?.addEventListener('click', async () => {
-          const json = JSON.stringify(state.apps, null, 2);
-          if (dom.jsonOutput) dom.jsonOutput.value = json;
-          const ok = await copyText(json);
-          showToast(ok ? 'JSON di-export & disalin.' : 'JSON ditampilkan di kotak.', ok ? 'success' : 'info');
-        });
-
-        dom.copyConstBtn?.addEventListener('click', async () => {
-          const snippet = `const APPS_DATA = ${JSON.stringify(state.apps, null, 2)};`;
-          if (dom.jsonOutput) dom.jsonOutput.value = snippet;
-          const ok = await copyText(snippet);
-          showToast(ok ? 'Blok APPS_DATA tersalin.' : 'Blok APPS_DATA ditampilkan.', ok ? 'success' : 'info');
-        });
-
-        dom.importJsonBtn?.addEventListener('click', () => {
-          try {
-            const raw = (dom.jsonOutput?.value || '').trim();
-            if (!raw) return showToast('Tempel JSON terlebih dahulu.', 'error');
-            const parsed = JSON.parse(raw);
-            if (!Array.isArray(parsed)) return showToast('JSON harus berupa array [...].', 'error');
-            state.apps = parsed.map((item, idx) => normalizeApp(item, idx));
-            saveApps();
-            renderCategoryPills();
-            renderApps();
-            renderManageList();
-            showToast(`Berhasil mengimpor ${state.apps.length} aplikasi.`, 'success');
-          } catch (_) {
-            showToast('Format JSON tidak valid.', 'error');
-          }
-        });
-
-        document.addEventListener('keydown', (e) => {
-          if (e.altKey && e.shiftKey && String(e.key).toLowerCase() === 'd') {
-            e.preventDefault();
-            toggleDevAccess();
-            return;
-          }
-          if (e.key === 'Escape') {
-            if (dom.islamicModal && !dom.islamicModal.classList.contains('hidden')) closeModal(dom.islamicModal);
-            else if (dom.manageModal && !dom.manageModal.classList.contains('hidden')) closeModal(dom.manageModal);
-            else if (dom.devModal && !dom.devModal.classList.contains('hidden')) closeModal(dom.devModal);
-            else if (dom.detailModal && !dom.detailModal.classList.contains('hidden')) closeModal(dom.detailModal);
-          }
-        });
-
-        window.addEventListener('error', (e) => {
-          showErrorBanner(e?.message || 'Terjadi kesalahan skrip.');
-        });
-        window.addEventListener('unhandledrejection', (e) => {
-          showErrorBanner(e?.reason?.message || 'Terjadi kesalahan asinkron.');
+          const editId = dom.editAppId.value.trim();
+          const payload = {
+            id: editId || `${dom.appName.value.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now().toString(36)}`,
+            name: dom.appName.value.trim(),
+            category: dom.appCategory.value,
+            status: dom.appStatus.value,
+            url: dom.appUrl.value.trim() || '#',
+            icon: dom.appIcon.value.trim() || 'app-window',
+            photo: dom.appPhoto.value.trim(),
+            shortDescription: dom.appDesc.value.trim(),
+            fullDescription: dom.appDesc.value.trim(),
+            techStack: dom.appTech.value.split(',').map((s) => s.trim()).filter(Boolean),
+            features: dom.appFeatures.value.split('\n').map((s) => s.trim()).filter(Boolean)
+          };
+          const saved = normalizeApp(payload);
+          if (editId) state.apps = state.apps.map((a) => a.id === editId ? saved : a);
+          else state.apps.push(saved);
+          saveApps(); dom.editAppId.value = ''; dom.appForm.reset();
+          renderCategoryPills(); renderApps(); renderManageList();
+          showToast('Aplikasi tersimpan.', 'success');
+          await syncAppToCloud(saved);
         });
       }
 
-      function init() {
-        try {
-          initTheme();
-          initAccent();
-          state.apps = loadApps();
-          state.pinnedIds = loadPins();
-          bindEvents();
-
-          const params = new URLSearchParams(window.location.search);
-          let savedDev = false;
-          try { savedDev = sessionStorage.getItem(DEV_SESSION_KEY) === '1'; } catch (_) {}
-          const urlDev = params.get('dev') === '1' || window.location.hash === '#dev';
-          setDevMode(urlDev || savedDev, true);
-
-          renderCategoryPills();
-          renderApps();
-          safeIcons();
-        } catch (err) {
-          console.error('Init error:', err);
-          showErrorBanner(err?.message || 'Gagal memuat Nexus Hub.');
-        }
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init, { once: true });
-      } else {
-        init();
-      }
+      if (localStorage.getItem(THEME_KEY) === 'dark') document.documentElement.classList.add('dark');
+      state.apps = loadApps();
+      state.pinnedIds = loadPins();
+      bindEvents();
+      setDevMode(sessionStorage.getItem(DEV_SESSION_KEY) === '1');
+      renderCategoryPills();
+      renderApps();
+      safeIcons();
+      startGasPolling();
     })();
   </script>
 </body>
