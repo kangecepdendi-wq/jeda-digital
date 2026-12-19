@@ -337,7 +337,14 @@
       function savePins() {
         try { localStorage.setItem(PINS_KEY, JSON.stringify(state.pinnedIds)); } catch (_) {}
       }
-
+function pruneOrphanedPins() {
+  const validIds = new Set((state.apps || []).map((a) => String(a.id)));
+  const filtered = (state.pinnedIds || []).filter((id) => validIds.has(String(id)));
+  if (filtered.length !== (state.pinnedIds || []).length) {
+    state.pinnedIds = filtered;
+    savePins();
+  }
+}
       function isGasConfigured() {
         return Boolean(
           GAS_CONFIG.endpoint &&
@@ -357,6 +364,7 @@
           if (sig !== state.lastGasSignature) {
             state.lastGasSignature = sig;
             state.apps = normalized;
+            pruneOrphanedPins();
             saveApps();
             renderCategoryPills();
             renderApps();
